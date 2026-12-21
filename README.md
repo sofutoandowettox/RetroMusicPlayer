@@ -1,3 +1,25 @@
+# Retro Music Expressive
+
+A community fork of [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer), built around a Material 3 Expressive redesign and customizable playback effects for your local music library.
+
+## Download
+
+[Download Retro Music Expressive 7.0.6 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.0.6-expressive)
+
+This is a debug build of the F-Droid variant. It installs alongside the original Retro Music because its package and signing key are different. Existing playlists and settings belong to each installation separately. To use the updated sound, select **Slowed + Reverb** in the effects panel and save it.
+
+## What is new
+
+- Material 3 Expressive styling across the library, settings, dialogs, and 18 player layouts, with portrait and landscape layouts.
+- Slowed, speed-up, and adjustable stereo reverb effects, with separate speed and pitch controls and presets inspired by Tishe.
+- Album artwork improvements and playback continuity improvements during screen rotation.
+
+The 7.0.6 build and player layouts were checked on an Android emulator. Sound quality and the latest layouts still need hands-on verification on a physical device. This fork is an independent community project and is not an official Retro Music release.
+
+The original project's documentation and credits are preserved below.
+
+---
+
 <p align="center">
   <a href="https://retromusic.app">
     <img src="app\src\main\ic_launcher-web.png" height="128">
