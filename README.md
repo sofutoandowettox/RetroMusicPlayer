@@ -57,7 +57,7 @@ ___
 # All contributions are welcome!
 ___
 
-## 🆕 Material You Design Music Player for Android music lovers 
+## 🆕 Material You Design Music Player for Android music lovers
 
 ## Download
 | Play Store | F-Droid | Obtanium |
@@ -102,7 +102,7 @@ ___
 
 ___
 
-## 🧭 Navigation never been made easier 
+## 🧭 Navigation never been made easier
 Self-explanatory interface without overloaded menus.
 
 ## 🎨 Colorful
