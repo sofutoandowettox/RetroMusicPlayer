@@ -7,4 +7,5 @@
     app:layout_scrollFlags="scroll|enterAlways"
     app:navigationIcon="@drawable/ic_search"
     app:popupTheme="?attr/toolbarPopupTheme"
+    app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
     app:titleCentered="true" />

@@ -43,7 +43,7 @@
             android:layout_gravity="center"
             android:text="@string/empty"
             android:textAppearance="@style/TextViewNormal"
-            android:textColor="?colorOnSecondary"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -54,7 +54,7 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="16dp"
             android:text="@string/clear_playing_queue"
-            android:textAppearance="@style/TextViewHeadline6"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge.Emphasized"
             app:icon="@drawable/ic_clear_all" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>

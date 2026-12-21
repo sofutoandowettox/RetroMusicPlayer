@@ -6,7 +6,7 @@
     android:layout_height="@dimen/item_song_height"
     android:layout_marginStart="2dp"
     android:layout_marginEnd="2dp"
-    android:background="?rectSelector"
+    android:background="@drawable/expressive_row"
     android:clickable="true"
     android:focusable="true"
     android:orientation="horizontal">
@@ -41,7 +41,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:maxLines="1"
-        android:textAppearance="@style/TextViewBody1"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/time"
         app:layout_constraintHorizontal_bias="0.5"

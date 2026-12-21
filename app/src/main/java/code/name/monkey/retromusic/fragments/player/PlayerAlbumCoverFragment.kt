@@ -133,6 +133,9 @@ class PlayerAlbumCoverFragment : AbsMusicServiceFragment(R.layout.fragment_playe
     }
 
     private fun setupViewPager() {
+        // The queue owns the index. Restoring a stale ViewPager page can start
+        // a different song when the expanded player is recreated.
+        binding.viewPager.isSaveEnabled = false
         binding.viewPager.addOnPageChangeListener(this)
         val nps = PreferenceUtil.nowPlayingScreen
 
@@ -186,6 +189,10 @@ class PlayerAlbumCoverFragment : AbsMusicServiceFragment(R.layout.fragment_playe
             viewPager.setCurrentItem(MusicPlayerRemote.position, true)
         }
         updateLyrics()
+    }
+
+    override fun onAlbumArtworkChanged(albumId: Long) {
+        updatePlayingQueue()
     }
 
     override fun onQueueChanged() {

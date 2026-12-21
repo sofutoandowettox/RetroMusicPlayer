@@ -47,6 +47,8 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/playerToolbar"
         style="@style/Toolbar"
+            android:background="@drawable/expressive_search"
+            android:layout_marginHorizontal="12dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
@@ -66,6 +68,7 @@
 
         <code.name.monkey.retromusic.views.RetroShapeableImageView
             android:id="@+id/album_cover"
+            app:shapeAppearanceOverlay="@style/CircleCoverMask"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
@@ -73,16 +76,20 @@
 
         <code.name.monkey.retromusic.views.RetroShapeableImageView
             android:id="@+id/album_cover_overlay"
+            app:shapeAppearanceOverlay="@style/CircleCoverMask"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:alpha="0.5"
+            android:alpha="0.18"
             android:scaleType="centerCrop" />
     </FrameLayout>
 
     <me.tankery.lib.circularseekbar.CircularSeekBar
         android:id="@+id/volumeSeekBar"
-        android:layout_width="wrap_content"
-        android:layout_height="300dp"
+        android:contentDescription="@string/volume"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintHeight_max="282dp"
         app:cs_circle_stroke_width="4dp"
         app:cs_end_angle="60"
         app:cs_move_outside_circle="true"
@@ -99,6 +106,13 @@
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/playPauseButton"
+        app:elevation="0dp"
+        app:useCompatPadding="false"
+        app:fabCustomSize="64dp"
+        app:maxImageSize="32dp"
+        app:pressedTranslationZ="0dp"
+        app:shapeAppearanceOverlay="@style/ExpressiveTransportShape"
+        android:contentDescription="@string/action_play_pause"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:backgroundTint="?attr/colorSurface"
@@ -109,10 +123,12 @@
 
     <ImageButton
         android:id="@+id/nextButton"
+        android:contentDescription="@string/action_next"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:background="?attr/roundSelector"
+        android:background="@drawable/control_end"
+        android:backgroundTint="?attr/colorSurfaceContainerHigh"
         android:padding="16dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseButton"
@@ -123,10 +139,12 @@
 
     <ImageButton
         android:id="@+id/previousButton"
+        android:contentDescription="@string/action_previous"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
-        android:background="?attr/roundSelector"
+        android:background="@drawable/control_start"
+        android:backgroundTint="?attr/colorSurfaceContainerHigh"
         android:padding="16dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseButton"
@@ -157,6 +175,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
+            android:letterSpacing="-0.02"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -183,9 +202,9 @@
         app:layout_constraintTop_toBottomOf="@+id/titleContainer"
         tools:text="@tools:sample/lorem/random" />
 
-    <com.google.android.material.slider.Slider
+    <code.name.monkey.retromusic.views.PlaybackSlider
         android:id="@+id/progressSlider"
-        style="@style/Widget.Retro.Slider"
+        style="@style/ExpressivePlaybackTrack"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toTopOf="@id/songInfo"
@@ -196,6 +215,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songTotalTime"
+        android:textAppearance="@style/ExpressiveTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
@@ -211,6 +231,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songCurrentProgress"
+        android:textAppearance="@style/ExpressiveTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"

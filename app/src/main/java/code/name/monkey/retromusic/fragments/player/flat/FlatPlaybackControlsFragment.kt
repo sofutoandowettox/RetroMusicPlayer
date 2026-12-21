@@ -18,7 +18,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageButton
-import android.widget.SeekBar
+import code.name.monkey.retromusic.views.PlaybackSlider
 import android.widget.TextView
 import code.name.monkey.appthemehelper.util.ATHUtil
 import code.name.monkey.appthemehelper.util.ColorUtil
@@ -42,7 +42,7 @@ class FlatPlaybackControlsFragment :
     private var _binding: FragmentFlatPlayerPlaybackControlsBinding? = null
     private val binding get() = _binding!!
 
-    override val seekBar: SeekBar
+    override val progressSlider: PlaybackSlider
         get() = binding.progressSlider
 
     override val shuffleButton: ImageButton
@@ -129,11 +129,11 @@ class FlatPlaybackControlsFragment :
         TintHelper.setTintAuto(binding.playPauseButton, colorPrimary, false)
         TintHelper.setTintAuto(binding.playPauseButton, color, true)
 
-        binding.title.setBackgroundColor(color)
+        binding.title.backgroundTintList = android.content.res.ColorStateList.valueOf(color)
         binding.title.setTextColor(colorPrimary)
-        binding.text.setBackgroundColor(darkColor)
+        binding.text.backgroundTintList = android.content.res.ColorStateList.valueOf(darkColor)
         binding.text.setTextColor(colorSecondary)
-        binding.songInfo.setBackgroundColor(darkColor)
+        binding.songInfo.backgroundTintList = android.content.res.ColorStateList.valueOf(darkColor)
         binding.songInfo.setTextColor(colorSecondary)
     }
 

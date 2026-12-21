@@ -25,10 +25,11 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
+            android:letterSpacing="-0.02"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:textAppearance="@style/TextViewHeadline6"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
             android:textStyle="bold"
             tools:ignore="MissingPrefix"
             tools:text="Title" />
@@ -69,6 +70,8 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/playerToolbar"
         style="@style/Toolbar"
+            android:background="@drawable/expressive_search"
+            android:layout_marginHorizontal="12dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_weight="0"

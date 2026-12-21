@@ -36,13 +36,12 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/emptyEmoji"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="84dp"
             android:layout_marginBottom="16dp"
-            android:text="@string/empty_text_emoji"
-            android:textAppearance="@style/TextViewHeadline3" />
+            android:importantForAccessibility="no"
+            android:src="@drawable/expressive_record" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/emptyText"
@@ -53,11 +52,21 @@
             android:textAppearance="@style/TextViewHeadline5"
             android:textColor="?android:attr/textColorSecondary"
             tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/createPlaylist"
+            style="@style/Widget.Material3Expressive.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/new_playlist_title"
+            android:visibility="gone"
+            app:icon="@drawable/ic_playlist_add" />
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/shuffle_button"
-        style="@style/Widget.Material3.FloatingActionButton.Primary"
+        style="@style/Widget.Material3Expressive.FloatingActionButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"

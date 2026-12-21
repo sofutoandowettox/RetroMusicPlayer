@@ -169,7 +169,8 @@ fun SeekBar.applyColor(@ColorInt color: Int) {
 fun Slider.applyColor(@ColorInt color: Int) {
     ColorStateList.valueOf(color).run {
         thumbTintList = this
-        trackActiveTintList = this
+        trackActiveTintList = if (this@applyColor is code.name.monkey.retromusic.views.PlaybackSlider)
+            ColorStateList.valueOf(0) else this
         trackInactiveTintList = ColorStateList.valueOf(color.addAlpha(0.1f))
         haloTintList = this
     }

@@ -39,8 +39,8 @@ class TinyPlaybackControlsFragment :
     override fun hide() {}
 
     override fun setColor(color: MediaNotificationProcessor) {
-        lastPlaybackControlsColor = color.secondaryTextColor
-        lastDisabledPlaybackControlsColor = ColorUtil.withAlpha(color.secondaryTextColor, 0.25f)
+        lastPlaybackControlsColor = com.google.android.material.color.MaterialColors.getColor(binding.root, androidx.appcompat.R.attr.colorPrimary)
+        lastDisabledPlaybackControlsColor = ColorUtil.withAlpha(lastPlaybackControlsColor, 0.65f)
 
         updateRepeatState()
         updateShuffleState()

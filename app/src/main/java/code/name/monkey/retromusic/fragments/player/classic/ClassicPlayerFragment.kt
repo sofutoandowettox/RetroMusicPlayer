@@ -14,7 +14,7 @@
  */
 package code.name.monkey.retromusic.fragments.player.classic
 
-import android.animation.ObjectAnimator
+import code.name.monkey.retromusic.extensions.applyColor
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -22,8 +22,6 @@ import android.graphics.Color
 import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.View
-import android.view.animation.LinearInterpolator
-import android.widget.SeekBar
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -41,7 +39,6 @@ import code.name.monkey.retromusic.adapter.song.PlayingQueueAdapter
 import code.name.monkey.retromusic.databinding.FragmentClassicPlayerBinding
 import code.name.monkey.retromusic.extensions.*
 import code.name.monkey.retromusic.fragments.MusicSeekSkipTouchListener
-import code.name.monkey.retromusic.fragments.base.AbsPlayerControlsFragment
 import code.name.monkey.retromusic.fragments.base.AbsPlayerFragment
 import code.name.monkey.retromusic.fragments.base.goToAlbum
 import code.name.monkey.retromusic.fragments.base.goToArtist
@@ -50,12 +47,10 @@ import code.name.monkey.retromusic.fragments.player.PlayerAlbumCoverFragment
 import code.name.monkey.retromusic.helper.MusicPlayerRemote
 import code.name.monkey.retromusic.helper.MusicProgressViewUpdateHelper
 import code.name.monkey.retromusic.helper.PlayPauseButtonOnClickHandler
-import code.name.monkey.retromusic.misc.SimpleOnSeekbarChangeListener
 import code.name.monkey.retromusic.model.Song
 import code.name.monkey.retromusic.service.MusicService
 import code.name.monkey.retromusic.util.MusicUtil
 import code.name.monkey.retromusic.util.PreferenceUtil
-import code.name.monkey.retromusic.util.ViewUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetBehavior.from
@@ -305,18 +300,15 @@ class ClassicPlayerFragment : AbsPlayerFragment(R.layout.fragment_classic_player
         binding.playerControlsContainer.songInfo.setTextColor(color.primaryTextColor)
         binding.playerQueueSubHeader.setTextColor(color.primaryTextColor)
 
-        binding.playerControlsContainer.songCurrentProgress.setTextColor(lastPlaybackControlsColor)
-        binding.playerControlsContainer.songTotalTime.setTextColor(lastPlaybackControlsColor)
+        binding.playerControlsContainer.progressContainer.setBackgroundColor(color.backgroundColor)
+        binding.playerControlsContainer.songCurrentProgress.setTextColor(color.primaryTextColor)
+        binding.playerControlsContainer.songTotalTime.setTextColor(color.primaryTextColor)
+        binding.playerControlsContainer.progressSlider.applyColor(color.primaryTextColor)
 
         if (isLandscapeMode()) {
             mainActivity.setNavigationBarColor(color.backgroundColor)
         }
 
-        ViewUtil.setProgressDrawable(
-            binding.playerControlsContainer.progressSlider,
-            color.primaryTextColor,
-            true
-        )
         volumeFragment?.setTintableColor(color.primaryTextColor)
 
         TintHelper.setTintAuto(
@@ -353,17 +345,7 @@ class ClassicPlayerFragment : AbsPlayerFragment(R.layout.fragment_classic_player
     }
 
     override fun onUpdateProgressViews(progress: Int, total: Int) {
-        binding.playerControlsContainer.progressSlider.max = total
-
-        val animator = ObjectAnimator.ofInt(
-            binding.playerControlsContainer.progressSlider,
-            "progress",
-            progress
-        )
-        animator.duration = AbsPlayerControlsFragment.SLIDER_ANIMATION_TIME
-        animator.interpolator = LinearInterpolator()
-        animator.start()
-
+        binding.playerControlsContainer.progressSlider.updatePlayback(progress, total)
         binding.playerControlsContainer.songTotalTime.text =
             MusicUtil.getReadableDurationString(total.toLong())
         binding.playerControlsContainer.songCurrentProgress.text =
@@ -467,18 +449,9 @@ class ClassicPlayerFragment : AbsPlayerFragment(R.layout.fragment_classic_player
     }
 
     private fun setUpProgressSlider() {
-        binding.playerControlsContainer.progressSlider.setOnSeekBarChangeListener(object :
-            SimpleOnSeekbarChangeListener() {
-            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
-                if (fromUser) {
-                    MusicPlayerRemote.seekTo(progress)
-                    onUpdateProgressViews(
-                        MusicPlayerRemote.songProgressMillis,
-                        MusicPlayerRemote.songDurationMillis
-                    )
-                }
-            }
-        })
+        binding.playerControlsContainer.progressSlider.addOnChangeListener { _, value, user ->
+            if (user) MusicPlayerRemote.seekTo(value.toInt())
+        }
     }
 
     private fun setUpPlayPauseFab() {

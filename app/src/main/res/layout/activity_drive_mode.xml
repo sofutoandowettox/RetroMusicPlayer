@@ -85,10 +85,11 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/playPauseButton"
+        android:contentDescription="@string/action_play_pause"
         android:layout_width="112dp"
         android:layout_height="112dp"
         android:layout_marginBottom="42dp"
-        android:background="?roundSelector"
+        android:background="@drawable/expressive_drive"
         android:src="@drawable/ic_pause"
         app:layout_constraintBottom_toTopOf="@+id/repeatButton"
         app:layout_constraintEnd_toStartOf="@+id/nextButton"
@@ -97,9 +98,10 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/nextButton"
+        android:contentDescription="@string/action_next"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:background="?roundSelector"
+        android:background="@drawable/expressive_drive"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -109,9 +111,10 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/previousButton"
+        android:contentDescription="@string/action_previous"
         android:layout_width="72dp"
         android:layout_height="72dp"
-        android:background="?roundSelector"
+        android:background="@drawable/expressive_drive"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseButton"
         app:layout_constraintEnd_toStartOf="@+id/playPauseButton"
         app:layout_constraintHorizontal_bias="0.5"
@@ -121,6 +124,7 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/repeatButton"
+        android:contentDescription="@string/action_cycle_repeat"
         android:layout_width="72dp"
         android:layout_height="72dp"
         android:layout_marginBottom="32dp"
@@ -134,6 +138,7 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/shuffleButton"
+        android:contentDescription="@string/action_toggle_shuffle"
         android:layout_width="72dp"
         android:layout_height="72dp"
         android:background="?roundSelector"
@@ -156,6 +161,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/songTitle"
+            android:letterSpacing="-0.02"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -177,19 +183,18 @@
             tools:text="@tools:sample/lorem/random" />
     </LinearLayout>
 
-    <com.google.android.material.slider.Slider
+    <code.name.monkey.retromusic.views.PlaybackSlider
         android:id="@+id/progressSlider"
+        style="@style/ExpressivePlaybackTrack"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:maxHeight="3dp"
-        style="@style/Widget.Retro.Slider"
         app:layout_constraintBottom_toTopOf="@id/songCurrentProgress"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:progress="20" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songCurrentProgress"
+        android:textAppearance="@style/ExpressiveTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -201,6 +206,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songTotalTime"
+        android:textAppearance="@style/ExpressiveTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"

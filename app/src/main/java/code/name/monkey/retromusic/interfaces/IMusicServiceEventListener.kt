@@ -21,6 +21,8 @@ interface IMusicServiceEventListener {
 
     fun onQueueChanged()
 
+    fun onAlbumArtworkChanged(albumId: Long) {}
+
     fun onFavoriteStateChanged()
 
     fun onPlayingMetaChanged()

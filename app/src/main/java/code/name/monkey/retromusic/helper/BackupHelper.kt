@@ -141,11 +141,18 @@ object BackupHelper : KoinComponent {
         contents: List<BackupContent>
     ) {
         withContext(Dispatchers.IO) {
+            // M3UWriter stores the duration in milliseconds. Only accept unique matches.
+            val byMetadata = lazy {
+                songRepository.songs().groupBy { song ->
+                    M3UConstants.ENTRY + song.duration + M3UConstants.DURATION_SEPARATOR +
+                        song.artistName + " - " + song.title
+                }
+            }
             ZipInputStream(inputStream).use {
                 var entry = it.nextEntry
                 while (entry != null) {
                     if (entry.isPlaylistEntry() && contents.contains(PLAYLISTS)) {
-                        restorePlaylists(it, entry)
+                        restorePlaylists(it, entry, byMetadata)
                     } else if (entry.isPreferenceEntry() && contents.contains(SETTINGS)) {
                         restorePreferences(context, it, entry)
                     } else if (entry.isImageEntry() && contents.contains(USER_IMAGES)) {
@@ -176,31 +183,45 @@ object BackupHelper : KoinComponent {
     }
 
     private fun restorePreferences(context: Context, zipIn: ZipInputStream, zipEntry: ZipEntry) {
-        val file = File(
-            context.filesDir.parent!! + File.separator + "shared_prefs" + File.separator + zipEntry.getFileName()
-        )
-        if (file.exists()) {
-            file.delete()
+        // The parallel build has a different application ID from upstream.
+        val localName = "${BuildConfig.APPLICATION_ID}_preferences.xml"
+        val target = when (val name = zipEntry.getFileName()) {
+            "code.name.monkey.retromusic_preferences.xml", localName -> localName
+            "$THEME_PREFS_KEY_DEFAULT.xml" -> name
+            else -> return
         }
-        file.outputStream().buffered().use { bos ->
-            zipIn.copyTo(bos)
+        val directory = File(context.filesDir.parentFile, "shared_prefs")
+        val temporary = File.createTempFile("retro-restore-", ".tmp", directory)
+        try {
+            temporary.outputStream().buffered().use { zipIn.copyTo(it) }
+            if (!temporary.renameTo(File(directory, target))) {
+                throw java.io.IOException("Could not replace preferences")
+            }
+        } finally {
+            temporary.delete()
         }
     }
 
     private suspend fun restorePlaylists(
         zipIn: ZipInputStream,
-        zipEntry: ZipEntry
+        zipEntry: ZipEntry,
+        byMetadata: Lazy<Map<String, List<Song>>>
     ) {
         val playlistName = zipEntry.getFileName().substringBeforeLast(".")
         val songs = mutableListOf<Song>()
 
-        // Get songs from m3u playlist files
+        var metadata: String? = null
         zipIn.bufferedReader().lineSequence().forEach { line ->
             if (line.startsWith(File.separator)) {
                 if (File(line).exists()) {
                     songs.addAll(songRepository.songsByFilePath(line))
+                } else {
+                    metadata?.let { byMetadata.value[it]?.singleOrNull() }
+                        ?.takeIf { File(it.data).exists() }
+                        ?.let { songs.add(it) }
                 }
             }
+            metadata = line.takeIf { it.startsWith(M3UConstants.ENTRY) }
         }
         val playlistEntity = repository.checkPlaylistExists(playlistName).firstOrNull()
         if (playlistEntity != null) {

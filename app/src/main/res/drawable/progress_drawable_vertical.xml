@@ -1,25 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
-        <shape android:shape="rectangle">
-            <solid android:color="?attr/colorSurface" />
+        <shape>
+            <solid android:color="?attr/colorSurfaceContainer" />
+            <corners android:radius="36dp" />
         </shape>
     </item>
-    <item android:id="@android:id/secondaryProgress">
-        <clip
-            android:clipOrientation="vertical"
-            android:gravity="bottom">
-            <shape>
-                <solid android:color="@color/md_red_400" />
-            </shape>
-        </clip>
-    </item>
     <item android:id="@android:id/progress">
-        <clip
-            android:clipOrientation="vertical"
-            android:gravity="bottom">
+        <clip android:clipOrientation="vertical" android:gravity="bottom">
             <shape>
-                <solid android:color="@color/md_deep_purple_A400" />
+                <solid android:color="?attr/colorPrimaryContainer" />
+                <corners android:radius="36dp" />
             </shape>
         </clip>
     </item>

@@ -94,6 +94,7 @@ import code.name.monkey.retromusic.service.playback.Playback.PlaybackCallbacks
 import code.name.monkey.retromusic.util.MusicUtil
 import code.name.monkey.retromusic.util.MusicUtil.toggleFavorite
 import code.name.monkey.retromusic.util.PackageValidator
+import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.PreferenceUtil.crossFadeDuration
 import code.name.monkey.retromusic.util.PreferenceUtil.isAlbumArtOnLockScreen
 import code.name.monkey.retromusic.util.PreferenceUtil.isBluetoothSpeaker
@@ -116,6 +117,7 @@ import kotlinx.coroutines.Dispatchers.Default
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -630,9 +632,11 @@ class MusicService : MediaBrowserServiceCompat(),
         sendPublicIntent(what)
     }
 
+    private fun Intent.isMediaBrowserClient() = action == "android.media.browse.MediaBrowserService"
+
     override fun onBind(intent: Intent): IBinder {
         // For Android auto, need to call super, or onGetRoot won't be called.
-        return if ("android.media.browse.MediaBrowserService" == intent.action) {
+        return if (intent.isMediaBrowserClient()) {
             super.onBind(intent)!!
         } else musicBind
     }
@@ -675,7 +679,7 @@ class MusicService : MediaBrowserServiceCompat(),
         sharedPreferences: SharedPreferences, key: String?,
     ) {
         when (key) {
-            PLAYBACK_SPEED, PLAYBACK_PITCH -> {
+            PLAYBACK_SPEED, PLAYBACK_PITCH, PreferenceUtil.REVERB_AMOUNT, PreferenceUtil.REVERB_SIZE -> {
                 updateMediaSessionPlaybackState()
                 playbackManager.setPlaybackSpeedPitch(playbackSpeed, playbackPitch)
             }
@@ -771,9 +775,23 @@ class MusicService : MediaBrowserServiceCompat(),
         notifyChange(PLAY_STATE_CHANGED)
     }
 
+    private var idleStop: Job? = null
+
+    override fun onRebind(intent: Intent) {
+        super.onRebind(intent)
+        if (!intent.isMediaBrowserClient()) idleStop?.cancel()
+    }
+
     override fun onUnbind(intent: Intent): Boolean {
+        // Browser probes bind independently of the activity. Stopping our started service
+        // here would make playback depend on the activity binding across rotation.
+        if (intent.isMediaBrowserClient()) return super.onUnbind(intent)
         if (!isPlaying) {
-            stopSelf()
+            // Give a recreated activity time to rebind before discarding a paused queue.
+            idleStop = serviceScope.launch {
+                delay(2000)
+                if (!isPlaying) stopSelf()
+            }
         }
         return true
     }

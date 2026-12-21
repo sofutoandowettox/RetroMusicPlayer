@@ -43,7 +43,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:shapeAppearanceOverlay="@style/circleImageView"
+            app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerExtraLarge"
             app:srcCompat="@drawable/material_design_default" />
 
         <code.name.monkey.retromusic.views.RetroShapeableImageView
@@ -57,12 +57,12 @@
             android:transitionName="user_image"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:retroCornerSize="36dp"
+            app:retroCornerSize="24dp"
             app:srcCompat="@drawable/ic_person_flat" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/nameContainer"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/ExpressiveTextField"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"

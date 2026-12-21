@@ -21,6 +21,7 @@ import code.name.monkey.retromusic.service.playback.Playback.PlaybackCallbacks
 import code.name.monkey.retromusic.util.PreferenceUtil.playbackPitch
 import code.name.monkey.retromusic.util.PreferenceUtil.playbackSpeed
 import code.name.monkey.retromusic.util.logE
+import code.name.monkey.retromusic.util.PreferenceUtil
 
 class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.Listener {
     // Fix provided by : Zak (github: @arrhenius975, mail: zakariatalukdar123@gmail.com)
@@ -30,7 +31,14 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
         .build()
 
-    private var player: ExoPlayer = ExoPlayer.Builder(context)
+    @OptIn(UnstableApi::class)
+    private val room = RoomReverb().apply {
+        amount = PreferenceUtil.reverbAmount
+        size = PreferenceUtil.reverbSize
+    }
+
+    @OptIn(UnstableApi::class)
+    private var player: ExoPlayer = ExoPlayer.Builder(context, RoomRenderers(context, room))
         .setAudioAttributes(audioAttributes, false)
         .build()
     override var callbacks: PlaybackCallbacks? = null
@@ -223,11 +231,12 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         }
     }
 
+    @OptIn(UnstableApi::class)
     override fun onPlayerError(error: PlaybackException) {
         logE(error)
         isInitialized = false
         player.release()
-        player = ExoPlayer.Builder(context)
+        player = ExoPlayer.Builder(context, RoomRenderers(context, room))
             .setAudioAttributes(audioAttributes, false)
             .build()
         player.setWakeMode(C.WAKE_MODE_LOCAL)
@@ -243,8 +252,17 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
 
     override fun setCrossFadeDuration(duration: Int) {}
 
+    @OptIn(UnstableApi::class)
     override fun setPlaybackSpeedPitch(speed: Float, pitch: Float) {
-        player.playbackParameters = PlaybackParameters(speed, pitch)
+        previewEffects(speed, pitch, PreferenceUtil.reverbAmount)
+    }
+
+    @OptIn(UnstableApi::class)
+    fun previewEffects(speed: Float, pitch: Float, amount: Float, size: Float = PreferenceUtil.reverbSize) {
+        room.size = size
+        room.amount = amount
+        val parameters = PlaybackParameters(speed, pitch)
+        if (player.playbackParameters != parameters) player.playbackParameters = parameters
     }
 
     companion object {

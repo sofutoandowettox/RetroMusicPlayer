@@ -245,7 +245,7 @@ class GradientPlayerFragment : AbsPlayerFragment(R.layout.fragment_gradient_play
         binding.playerQueueSheet.setBackgroundColor(ColorUtil.darkenColor(color.backgroundColor))
 
         lastPlaybackControlsColor = color.primaryTextColor
-        lastDisabledPlaybackControlsColor = ColorUtil.withAlpha(color.primaryTextColor, 0.3f)
+        lastDisabledPlaybackControlsColor = color.secondaryTextColor
 
         binding.playbackControlsFragment.title.setTextColor(lastPlaybackControlsColor)
         binding.playbackControlsFragment.text.setTextColor(lastDisabledPlaybackControlsColor)
@@ -592,10 +592,7 @@ class GradientPlayerFragment : AbsPlayerFragment(R.layout.fragment_gradient_play
 
     override fun onUpdateProgressViews(progress: Int, total: Int) {
         val progressSlider = binding.playbackControlsFragment.progressSlider
-        progressSlider.valueTo = total.toFloat()
-
-        progressSlider.value =
-            progress.toFloat().coerceIn(progressSlider.valueFrom, progressSlider.valueTo)
+        progressSlider.updatePlayback(progress, total)
 
         binding.playbackControlsFragment.songTotalTime.text =
             MusicUtil.getReadableDurationString(total.toLong())

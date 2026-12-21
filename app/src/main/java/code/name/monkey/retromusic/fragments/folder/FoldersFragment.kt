@@ -123,7 +123,7 @@ class FoldersFragment : AbsMainActivityFragment(R.layout.fragment_folder),
         // The static bottom-nav margin above only accounts for the bottom
         // nav bar. When a song is playing, the mini player sits on top of
         // it, which otherwise hides the last file in the list (#1478).
-        // libraryViewModel.fabMargin already tracks that combined height —
+        // libraryViewModel.fabMargin already tracks that combined height вЂ”
         // AbsRecyclerViewFragment observes it for its shuffle FAB the same way.
         libraryViewModel.getFabMargin().observe(viewLifecycleOwner) {
             binding.recyclerView.updateLayoutParams<ViewGroup.MarginLayoutParams> {
@@ -441,7 +441,6 @@ class FoldersFragment : AbsMainActivityFragment(R.layout.fragment_folder),
 
     private fun checkIsEmpty() {
         if (_binding != null) {
-            binding.emptyEmoji.text = getEmojiByUnicode(0x1F631)
             binding.empty.isVisible = adapter?.itemCount == 0
         }
     }
@@ -450,10 +449,6 @@ class FoldersFragment : AbsMainActivityFragment(R.layout.fragment_folder),
         get() = if (_binding != null) {
             if (binding.breadCrumbs.size() > 0) binding.breadCrumbs.getCrumb(binding.breadCrumbs.activeIndex) else null
         } else null
-
-    private fun getEmojiByUnicode(unicode: Int): String {
-        return String(Character.toChars(unicode))
-    }
 
     private fun saveScrollPosition() {
         activeCrumb?.scrollPosition =

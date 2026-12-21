@@ -49,7 +49,8 @@
                 style="@style/Toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@android:color/transparent"
+                android:background="@drawable/player_frost"
+                android:layout_marginHorizontal="12dp"
                 app:navigationIcon="@drawable/ic_keyboard_arrow_down" />
         </LinearLayout>
     </FrameLayout>
@@ -59,7 +60,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:layout_margin="8dp"
-        app:cardCornerRadius="8dp">
+        app:cardCornerRadius="32dp">
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/playbackControlsFragment"

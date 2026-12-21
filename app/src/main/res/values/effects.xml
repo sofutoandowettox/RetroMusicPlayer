@@ -1,0 +1,15 @@
+<resources>
+    <string name="sound_effects">Sound effects</string>
+    <string name="preset_slow">Slowed</string>
+    <string name="preset_fast">Speed up</string>
+    <string name="room_reverb">Reverb</string>
+    <string name="reverb_crossfade">Turn off crossfade to use reverb</string>
+    <string name="choose_album_cover">Choose album cover</string>
+    <string name="reset_album_cover">Restore original cover</string>
+    <string name="cover_failed">Could not save this cover</string>
+    <string name="pause_effect_player">Pause</string>
+    <string name="preset_room">Slowed + Reverb</string>
+    <string name="room_size">Room size</string>
+    <string name="link_pitch">Link speed and pitch</string>
+    <string name="timer_minutes_value">%1$d min</string>
+</resources>

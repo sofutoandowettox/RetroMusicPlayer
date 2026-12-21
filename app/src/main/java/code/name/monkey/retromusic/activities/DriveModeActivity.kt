@@ -24,7 +24,6 @@ import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.activities.base.AbsMusicServiceActivity
 import code.name.monkey.retromusic.databinding.ActivityDriveModeBinding
 import code.name.monkey.retromusic.db.toSongEntity
-import code.name.monkey.retromusic.extensions.accentColor
 import code.name.monkey.retromusic.extensions.drawAboveSystemBars
 import code.name.monkey.retromusic.glide.BlurTransformation
 import code.name.monkey.retromusic.glide.RetroGlideExtension
@@ -64,7 +63,8 @@ class DriveModeActivity : AbsMusicServiceActivity(), Callback {
         setUpMusicControllers()
 
         progressViewUpdateHelper = MusicProgressViewUpdateHelper(this)
-        lastPlaybackControlsColor = accentColor()
+        lastPlaybackControlsColor = Color.WHITE
+        lastDisabledPlaybackControlsColor = 0xA6FFFFFF.toInt()
         binding.close.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
@@ -72,6 +72,10 @@ class DriveModeActivity : AbsMusicServiceActivity(), Callback {
     }
 
     private fun setUpMusicControllers() {
+        with(binding) {
+            listOf(previousButton, nextButton, close).forEach { it.setColorFilter(Color.WHITE) }
+            image.setColorFilter(0x70000000, android.graphics.PorterDuff.Mode.SRC_ATOP)
+        }
         setUpPlayPauseFab()
         setUpPrevNext()
         setUpRepeatButton()
@@ -249,10 +253,7 @@ class DriveModeActivity : AbsMusicServiceActivity(), Callback {
     }
 
     override fun onUpdateProgressViews(progress: Int, total: Int) {
-        binding.progressSlider.run {
-            valueTo = total.toFloat()
-            value = progress.toFloat().coerceIn(valueFrom, valueTo)
-        }
+        binding.progressSlider.updatePlayback(progress, total)
 
         binding.songTotalTime.text = MusicUtil.getReadableDurationString(total.toLong())
         binding.songCurrentProgress.text = MusicUtil.getReadableDurationString(progress.toLong())

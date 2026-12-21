@@ -40,7 +40,6 @@ import code.name.monkey.retromusic.helper.PlayPauseButtonOnClickHandler
 import code.name.monkey.retromusic.model.Song
 import code.name.monkey.retromusic.util.MusicUtil
 import code.name.monkey.retromusic.util.PreferenceUtil
-import code.name.monkey.retromusic.util.ViewUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
 import kotlin.math.abs
 
@@ -70,26 +69,23 @@ class TinyPlayerFragment : AbsPlayerFragment(R.layout.fragment_tiny_player),
         get() = lastColor
 
     override fun onColorChanged(color: MediaNotificationProcessor) {
-        lastColor = color.backgroundColor
-        libraryViewModel.updateColor(color.backgroundColor)
-        toolbarColor = color.secondaryTextColor
+        lastColor = requireContext().surfaceColor()
+        libraryViewModel.updateColor(lastColor)
+        toolbarColor = requireContext().colorControlNormal()
         controlsFragment.setColor(color)
-
-        binding.title.setTextColor(color.primaryTextColor)
-        binding.playerSongTotalTime.setTextColor(color.primaryTextColor)
-        binding.text.setTextColor(color.secondaryTextColor)
-        binding.songInfo.setTextColor(color.secondaryTextColor)
-        ViewUtil.setProgressDrawable(binding.progressBar, color.backgroundColor)
-
-        Handler(Looper.myLooper()!!).post {
-            ToolbarContentTintHelper.colorizeToolbar(
-                binding.playerToolbar,
-                color.secondaryTextColor,
-                requireActivity()
-            )
-        }
+        ToolbarContentTintHelper.colorizeToolbar(binding.playerToolbar, toolbarColor, requireActivity())
     }
 
+    override fun onPlayStateChanged() {
+        super.onPlayStateChanged()
+        updatePlayIcon()
+    }
+
+    private fun updatePlayIcon() {
+        val playing = MusicPlayerRemote.isPlaying
+        binding.tinyPlay.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play_arrow)
+        binding.tinyPlay.contentDescription = getString(if (playing) R.string.pause_effect_player else R.string.action_play)
+    }
 
     override fun onFavoriteToggled() {
         toggleFavorite(MusicPlayerRemote.currentSong)
@@ -116,7 +112,7 @@ class TinyPlayerFragment : AbsPlayerFragment(R.layout.fragment_tiny_player),
     private fun updateSong() {
         val song = MusicPlayerRemote.currentSong
         binding.title.text = song.title
-        binding.text.text = String.format("%s \nby - %s", song.albumName, song.artistName)
+        binding.text.text = listOf(song.albumName, song.artistName).joinToString(" · ")
 
         if (PreferenceUtil.isSongInfo) {
             binding.songInfo.text = getSongInfo(song)
@@ -131,6 +127,8 @@ class TinyPlayerFragment : AbsPlayerFragment(R.layout.fragment_tiny_player),
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentTinyPlayerBinding.bind(view)
         binding.title.isSelected = true
+        binding.tinyPlay.setOnClickListener(PlayPauseButtonOnClickHandler())
+        updatePlayIcon()
         binding.progressBar.setOnClickListener(PlayPauseButtonOnClickHandler())
         binding.progressBar.setOnTouchListener(ProgressHelper(requireContext()))
 
@@ -169,6 +167,7 @@ class TinyPlayerFragment : AbsPlayerFragment(R.layout.fragment_tiny_player),
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        updatePlayIcon()
         updateSong()
     }
 
@@ -214,7 +213,7 @@ class TinyPlayerFragment : AbsPlayerFragment(R.layout.fragment_tiny_player),
                         vibrate()
                         isDragEnabled = true
                         binding.progressBar.parent.requestDisallowInterceptTouchEvent(true)
-                        animator.pause()
+                        if (::animator.isInitialized) animator.pause()
                     }
                     super.onLongPress(e)
                 }

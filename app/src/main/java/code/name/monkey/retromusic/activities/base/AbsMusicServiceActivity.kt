@@ -17,7 +17,11 @@ package code.name.monkey.retromusic.activities.base
 import android.Manifest
 import android.content.*
 import android.os.Bundle
+import android.app.Application
 import android.os.IBinder
+import androidx.activity.viewModels
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.MutableLiveData
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -41,32 +45,44 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import java.lang.ref.WeakReference
 
+// A configuration change replaces the UI, but must not interrupt the binding
+// while the decoder is preparing or Android is starting the foreground service.
+class PlaybackConnection(application: Application) : AndroidViewModel(application), ServiceConnection {
+    val connected = MutableLiveData<Boolean>()
+    private val token = MusicPlayerRemote.bindToService(application, this)
+
+    override fun onServiceConnected(name: ComponentName, service: IBinder) {
+        connected.value = true
+    }
+
+    override fun onServiceDisconnected(name: ComponentName) {
+        connected.value = false
+    }
+
+    override fun onCleared() {
+        MusicPlayerRemote.unbindFromService(token)
+    }
+}
+
 abstract class AbsMusicServiceActivity : AbsBaseActivity(), IMusicServiceEventListener {
 
     private val mMusicServiceEventListeners = ArrayList<IMusicServiceEventListener>()
     private val repository: RealRepository by inject()
-    private var serviceToken: MusicPlayerRemote.ServiceToken? = null
+    private val connection: PlaybackConnection by viewModels()
     private var musicStateReceiver: MusicStateReceiver? = null
     private var receiverRegistered: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        serviceToken = MusicPlayerRemote.bindToService(this, object : ServiceConnection {
-            override fun onServiceConnected(name: ComponentName, service: IBinder) {
-                this@AbsMusicServiceActivity.onServiceConnected()
-            }
-
-            override fun onServiceDisconnected(name: ComponentName) {
-                this@AbsMusicServiceActivity.onServiceDisconnected()
-            }
-        })
+        connection.connected.observe(this) { connected ->
+            if (connected) onServiceConnected() else onServiceDisconnected()
+        }
 
         setPermissionDeniedMessage(getString(R.string.permission_external_storage_denied))
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        MusicPlayerRemote.unbindFromService(serviceToken)
         if (receiverRegistered && musicStateReceiver != null) {
             LocalBroadcastManager.getInstance(this).unregisterReceiver(musicStateReceiver!!)
             receiverRegistered = false
@@ -132,6 +148,10 @@ abstract class AbsMusicServiceActivity : AbsBaseActivity(), IMusicServiceEventLi
 
             repository.upsertSongInPlayCount(song)
         }
+    }
+
+    override fun onAlbumArtworkChanged(albumId: Long) {
+        mMusicServiceEventListeners.forEach { it.onAlbumArtworkChanged(albumId) }
     }
 
     override fun onQueueChanged() {

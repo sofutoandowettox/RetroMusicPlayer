@@ -37,7 +37,7 @@
                     app:layout_constraintTop_toBottomOf="@id/play_button"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toLeftOf="@id/clear_search"
-                    android:background="@null"
+                    android:background="@drawable/expressive_search"
                     android:hint="@string/action_search"
                     android:inputType="text|textAutoComplete"
                     android:padding="12dp"
@@ -75,7 +75,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:textAppearance="?textAppearanceDisplaySmall"
+                    android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge.Emphasized"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_weight="0.6"
                     app:layout_constraintStart_toEndOf="@+id/image"
@@ -93,7 +93,10 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/play_button"
-                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    android:contentDescription="@string/action_play_all"
+                    android:layout_marginEnd="4dp"
+                    app:iconGravity="textStart"
+                    style="@style/PlayGroupStart"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -105,11 +108,12 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/shuffle_button"
-                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    android:contentDescription="@string/action_shuffle_playlist"
+                    style="@style/PlayGroupEnd"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:backgroundTint="?colorTertiaryContainer"
+                    android:layout_marginEnd="16dp"
+                    app:iconGravity="textStart"
                     android:padding="16dp"
                     app:icon="@drawable/ic_shuffle"
                     app:layout_constraintBottom_toBottomOf="@+id/play_button"
@@ -152,13 +156,12 @@
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
         tools:visibility="visible">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/emptyEmoji"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="84dp"
             android:layout_marginBottom="16dp"
-            android:text="@string/empty_text_emoji"
-            android:textAppearance="@style/TextViewHeadline3" />
+            android:importantForAccessibility="no"
+            android:src="@drawable/expressive_record" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/emptyText"

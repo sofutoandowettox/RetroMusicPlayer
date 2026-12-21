@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:padding="16dp"
-            android:textAppearance="@style/TextViewHeadline6"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized"
             android:textStyle="bold"
             tools:text="@tools:sample/full_names" />
 
@@ -32,7 +32,9 @@
             android:id="@+id/arrow"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="16dp"
+            android:layout_marginEnd="16dp"
+            android:padding="10dp"
+            android:background="@drawable/expressive_badge"
             app:srcCompat="@drawable/ic_arrow_forward" />
     </LinearLayout>
 

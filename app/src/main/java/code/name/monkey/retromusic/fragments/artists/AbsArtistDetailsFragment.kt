@@ -213,8 +213,7 @@ abstract class AbsArtistDetailsFragment : AbsMainActivityFragment(R.layout.fragm
 
     private fun setColors(color: Int) {
         if (_binding != null) {
-            binding.fragmentArtistContent.shuffleAction.applyColor(color)
-            binding.fragmentArtistContent.playAction.applyOutlineColor(color)
+            binding.fragmentArtistContent.playAction.applyColor(color)
         }
     }
 

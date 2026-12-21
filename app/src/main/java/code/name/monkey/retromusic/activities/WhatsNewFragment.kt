@@ -60,10 +60,10 @@ class WhatsNewFragment : BottomSheetDialogFragment() {
             val accentColor = accentColor()
             binding.webView.setBackgroundColor(0)
             val contentColor = colorToCSS(Color.parseColor(if (isDark) "#ffffff" else "#000000"))
-            val textColor = colorToCSS(Color.parseColor(if (isDark) "#60FFFFFF" else "#80000000"))
+            val textColor = colorToCSS(Color.parseColor(if (isDark) "#E5E1EA" else "#34313B"))
             val accentColorString = colorToCSS(accentColor())
             val cardBackgroundColor =
-                colorToCSS(Color.parseColor(if (isDark) "#353535" else "#ffffff"))
+                colorToCSS(Color.parseColor(if (isDark) "#25252D" else "#F2F1FA"))
             val accentTextColor = colorToCSS(
                 getPrimaryTextColor(
                     requireContext(), isColorLight(accentColor)

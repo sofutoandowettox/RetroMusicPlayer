@@ -23,7 +23,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.bundleOf
 import androidx.core.text.parseAsHtml
 import androidx.core.view.doOnPreDraw
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
+import code.name.monkey.retromusic.glide.AlbumArtwork
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -87,6 +91,25 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
 
     private lateinit var simpleSongAdapter: SimpleSongAdapter
     private lateinit var album: Album
+
+    private val chooseCover = registerForActivityResult(ActivityResultContracts.GetContent()) {
+        if (it != null) changeCover(it)
+    }
+
+    private fun changeCover(uri: Uri?) {
+        val id = arguments.extraAlbumId
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { AlbumArtwork.replace(id, uri) } }
+            if (result.isFailure) {
+                Toast.makeText(requireContext(), R.string.cover_failed, Toast.LENGTH_SHORT).show()
+            } else {
+                if (::album.isInitialized) loadAlbumCover(album)
+                requireActivity().invalidateOptionsMenu()
+                mainActivity.onAlbumArtworkChanged(id)
+            }
+        }
+    }
+
     private var albumArtistExists = false
 
     private val savedSortOrder: String
@@ -319,8 +342,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
 
     private fun setColors(color: Int) {
         _binding?.fragmentAlbumContent?.apply {
-            shuffleAction.applyColor(color)
-            playAction.applyOutlineColor(color)
+            playAction.applyColor(color)
         }
     }
 
@@ -337,6 +359,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
 
     override fun onCreateMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.menu_album_detail, menu)
+        menu.findItem(R.id.action_reset_cover).isVisible = AlbumArtwork.get(arguments.extraAlbumId) != null
         val sortOrder = menu.findItem(R.id.action_sort_order)
         setUpSortOrderMenu(sortOrder.subMenu!!)
         ToolbarContentTintHelper.handleOnCreateOptionsMenu(
@@ -356,6 +379,14 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
         val songs = simpleSongAdapter.dataSet
         when (item.itemId) {
             android.R.id.home -> findNavController().navigateUp()
+            R.id.action_choose_cover -> {
+                chooseCover.launch("image/*")
+                return true
+            }
+            R.id.action_reset_cover -> {
+                changeCover(null)
+                return true
+            }
             R.id.action_play_next -> {
                 MusicPlayerRemote.playNext(songs)
                 return true

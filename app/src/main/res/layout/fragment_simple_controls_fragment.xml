@@ -8,6 +8,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/title"
+        android:letterSpacing="-0.02"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
@@ -19,7 +20,7 @@
         android:paddingHorizontal="16dp"
         android:scrollHorizontally="true"
         android:singleLine="true"
-        android:textAppearance="@style/TextViewHeadline6"
+        android:textAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/text"
         app:layout_constraintEnd_toEndOf="parent"
@@ -50,11 +51,22 @@
         android:gravity="center"
         android:paddingHorizontal="16dp"
         android:textAppearance="@style/TextViewSubtitle2"
-        app:layout_constraintBottom_toTopOf="@+id/songInfo"
+        app:layout_constraintBottom_toTopOf="@+id/progressSlider"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/text"
         tools:text="22.00/ 33.00" />
+
+    <code.name.monkey.retromusic.views.PlaybackSlider
+        android:id="@+id/progressSlider"
+        style="@style/ExpressivePlaybackTrack"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/songCurrentProgress"
+        app:layout_constraintBottom_toTopOf="@id/songInfo" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songInfo"
@@ -71,11 +83,12 @@
         app:layout_constraintBottom_toTopOf="@+id/playPauseButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/songCurrentProgress"
+        app:layout_constraintTop_toBottomOf="@+id/progressSlider"
         tools:text="@tools:sample/lorem/random" />
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/repeatButton"
+        android:contentDescription="@string/action_cycle_repeat"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="?attr/roundSelector"
@@ -91,9 +104,10 @@
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/previousButton"
+        android:contentDescription="@string/action_previous"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="?attr/roundSelector"
+        android:background="@drawable/control_start"
         android:padding="16dp"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseButton"
         app:layout_constraintEnd_toStartOf="@+id/playPauseButton"
@@ -106,6 +120,13 @@
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/playPauseButton"
+        app:elevation="0dp"
+        app:useCompatPadding="false"
+        app:fabCustomSize="64dp"
+        app:maxImageSize="32dp"
+        app:pressedTranslationZ="0dp"
+        app:shapeAppearanceOverlay="@style/ExpressiveTransportShape"
+        android:contentDescription="@string/action_play_pause"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:padding="16dp"
@@ -119,9 +140,10 @@
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/nextButton"
+        android:contentDescription="@string/action_next"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="?attr/roundSelector"
+        android:background="@drawable/control_end"
         android:padding="16dp"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseButton"
         app:layout_constraintEnd_toStartOf="@+id/shuffleButton"
@@ -135,6 +157,7 @@
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/shuffleButton"
+        android:contentDescription="@string/action_toggle_shuffle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="?attr/roundSelector"

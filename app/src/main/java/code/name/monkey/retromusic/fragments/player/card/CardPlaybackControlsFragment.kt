@@ -18,7 +18,7 @@ import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
-import android.widget.SeekBar
+import code.name.monkey.retromusic.views.PlaybackSlider
 import android.widget.TextView
 import android.widget.Toast
 import code.name.monkey.appthemehelper.util.ATHUtil
@@ -41,7 +41,7 @@ class CardPlaybackControlsFragment :
     private var _binding: FragmentCardPlayerPlaybackControlsBinding? = null
     private val binding get() = _binding!!
 
-    override val seekBar: SeekBar
+    override val progressSlider: PlaybackSlider
         get() = binding.progressSlider
 
     override val shuffleButton: ImageButton
@@ -176,7 +176,7 @@ class CardPlaybackControlsFragment :
     }
 
     private fun updateProgressTextColor() {
-        val color = MaterialValueHelper.getPrimaryTextColor(context, false)
+        val color = com.google.android.material.color.MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorOnSurface)
         binding.songTotalTime.setTextColor(color)
         binding.songCurrentProgress.setTextColor(color)
     }

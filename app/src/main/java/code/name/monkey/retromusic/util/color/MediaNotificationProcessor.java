@@ -475,10 +475,10 @@ public class MediaNotificationProcessor {
 
   public static MediaNotificationProcessor errorColor(Context context) {
     MediaNotificationProcessor errorColors = new MediaNotificationProcessor(context);
-    errorColors.backgroundColor = -15724528;
-    errorColors.primaryTextColor = -6974059;
-    errorColors.secondaryTextColor = -8684677;
-    errorColors.actionBarColor = -6974059;
+    errorColors.backgroundColor = 0xff211e2c;
+    errorColors.primaryTextColor = 0xfff8f4ff;
+    errorColors.secondaryTextColor = 0xffd5cfe3;
+    errorColors.actionBarColor = errorColors.primaryTextColor;
     return errorColors;
   }
 }

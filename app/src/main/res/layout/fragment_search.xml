@@ -19,6 +19,10 @@
             style="@style/Toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginVertical="6dp"
+            android:background="@drawable/expressive_search"
+            android:paddingEnd="6dp"
             app:navigationIcon="@drawable/ic_arrow_back"
             app:titleTextAppearance="@style/ToolbarTextAppearanceNormal">
 
@@ -158,9 +162,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="62dp"
+        android:layout_marginBottom="@dimen/mini_player_height"
         android:text="@string/keyboard"
-        android:textAppearance="@style/TextViewHeadline6"
+        android:textAppearance="@style/TextAppearance.Material3.LabelLarge.Emphasized"
         app:icon="@drawable/ic_keyboard" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

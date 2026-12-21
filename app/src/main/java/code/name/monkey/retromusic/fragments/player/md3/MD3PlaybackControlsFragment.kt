@@ -33,7 +33,7 @@ import code.name.monkey.retromusic.util.ArtistSeparator
 import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.slider.Slider
+import code.name.monkey.retromusic.views.PlaybackSlider
 
 class MD3PlaybackControlsFragment :
     AbsPlayerControlsFragment(R.layout.fragment_md3_player_playback_controls) {
@@ -41,7 +41,7 @@ class MD3PlaybackControlsFragment :
     private var _binding: FragmentMd3PlayerPlaybackControlsBinding? = null
     private val binding get() = _binding!!
 
-    override val progressSlider: Slider
+    override val progressSlider: PlaybackSlider
         get() = binding.progressSlider
 
     override val shuffleButton: ImageButton
@@ -185,7 +185,23 @@ class MD3PlaybackControlsFragment :
         updatePlayPauseDrawableState()
     }
 
+    private var shapeAnimator: android.animation.ValueAnimator? = null
+
     private fun updatePlayPauseDrawableState() {
+        val playing = MusicPlayerRemote.isPlaying
+        binding.progressSlider.playing = playing
+        val card = binding.playPauseCard
+        val radius = (if (playing) 20f else 36f) * resources.displayMetrics.density
+        shapeAnimator?.cancel()
+        if (card.isLaidOut) {
+            shapeAnimator = android.animation.ValueAnimator.ofFloat(card.radius, radius).apply {
+                duration = 250
+                addUpdateListener { card.radius = it.animatedValue as Float }
+                start()
+            }
+        } else card.radius = radius
+        binding.playPauseButton.contentDescription =
+            getString(if (playing) R.string.pause_effect_player else R.string.action_play)
         if (MusicPlayerRemote.isPlaying) {
             binding.playPauseButton.setImageResource(R.drawable.ic_pause_outline_small)
         } else {
@@ -202,6 +218,8 @@ class MD3PlaybackControlsFragment :
     public override fun hide() {}
 
     override fun onDestroyView() {
+        shapeAnimator?.cancel()
+        shapeAnimator = null
         super.onDestroyView()
         _binding = null
     }

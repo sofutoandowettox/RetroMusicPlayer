@@ -54,6 +54,8 @@
                 android:layout_height="wrap_content"
                 android:padding="@dimen/normal_lyrics_padding"
                 android:textIsSelectable="true"
+                android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                android:lineSpacingExtra="8dp"
                 android:textSize="@dimen/lyrics_text_size"
                 tools:text="@tools:sample/lorem[100]" />
         </ScrollView>
@@ -65,9 +67,9 @@
             app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
             app:lrcLabel="@string/no_lyrics_found"
             app:lrcNormalTextSize="24sp"
-            app:lrcPadding="8dp"
+            app:lrcPadding="20dp"
             app:lrcTextGravity="left"
-            app:lrcTextSize="28sp" />
+            app:lrcTextSize="30sp" />
 
         <TextView
             android:id="@+id/noLyricsFound"
@@ -75,13 +77,15 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:text="@string/no_lyrics_found"
-            android:textSize="24sp"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:paddingHorizontal="24dp"
             android:visibility="gone" />
     </FrameLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/edit_button"
-        style="@style/Widget.Material3.FloatingActionButton.Primary"
+        style="@style/Widget.Material3Expressive.FloatingActionButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"

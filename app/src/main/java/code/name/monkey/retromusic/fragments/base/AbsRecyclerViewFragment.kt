@@ -52,6 +52,12 @@ abstract class AbsRecyclerViewFragment<A : RecyclerView.Adapter<*>, LM : Recycle
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentMainRecyclerBinding.bind(view)
+        if (titleRes == R.string.playlists) {
+            binding.createPlaylist.isVisible = true
+            binding.createPlaylist.setOnClickListener {
+                CreatePlaylistDialog.create(emptyList()).show(childFragmentManager, "ShowCreatePlaylistDialog")
+            }
+        }
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }
         enterTransition = MaterialFadeThrough().addTarget(binding.recyclerView)
@@ -136,10 +142,6 @@ abstract class AbsRecyclerViewFragment<A : RecyclerView.Adapter<*>, LM : Recycle
 
     protected open val emptyMessage: Int
         @StringRes get() = R.string.empty
-
-    private fun getEmojiByUnicode(unicode: Int): String {
-        return String(Character.toChars(unicode))
-    }
 
     private fun checkIsEmpty() {
         binding.emptyText.setText(emptyMessage)

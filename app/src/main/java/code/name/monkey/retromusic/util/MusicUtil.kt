@@ -276,8 +276,7 @@ object MusicUtil : KoinComponent {
     }
 
     fun getSongCountString(context: Context, songCount: Int): String {
-        val songString = if (songCount == 1) context.resources
-            .getString(R.string.song) else context.resources.getString(R.string.songs)
+        val songString = context.resources.getQuantityString(R.plurals.albumSongs, songCount)
         return "$songCount $songString"
     }
 

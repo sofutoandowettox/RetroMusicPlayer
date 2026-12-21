@@ -10,10 +10,10 @@
         <item name="android:windowBackground">?colorSurface</item>
     </style>
 
-    <style name="Theme.RetroMusic.MD3" parent="@style/Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.RetroMusic.MD3" parent="@style/Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="roundSelector">@drawable/round_selector</item>
         <item name="rectSelector">@drawable/rect_selector</item>
-        <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Elevated</item>
+        <item name="materialCardViewStyle">@style/ExpressiveCard</item>
         <item name="materialButtonStyle">@style/MaterialButtonTheme</item>
     </style>
 
@@ -35,7 +35,8 @@
         <item name="android:padding">0dp</item>
     </style>
 
-    <style name="Toolbar" parent="Widget.Material3.Toolbar">
+    <style name="Toolbar" parent="Widget.Material3Expressive.Toolbar">
+        <item name="titleTextAppearance">@style/ToolbarTextAppearanceNormal</item>
         <item name="popupTheme">?toolbarPopupTheme</item>
         <item name="android:transitionName" tools:ignore="NewApi">toolbar</item>
         <item name="layout_collapseMode">pin</item>
@@ -49,11 +50,11 @@
         <item name="android:tint">?colorSurface</item>
     </style>
 
-    <style name="ToolbarTextAppearanceNormal">
+    <style name="ToolbarTextAppearanceNormal" parent="TextAppearance.Material3.TitleLarge.Emphasized">
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">20sp</item>
-        <item name="android:letterSpacing">0.0125</item>
+        <item name="android:letterSpacing">-0.02</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 
@@ -71,41 +72,41 @@
 
     <style name="Fab" parent="FabParent" />
 
-    <style name="TextViewNormal" parent="">
+    <style name="TextViewNormal" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textSize">14sp</item>
     </style>
 
-    <style name="TextViewNormalCompress" parent="TextAppearance.MaterialComponents.Caption">
+    <style name="TextViewNormalCompress" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textSize">14sp</item>
     </style>
 
-    <style name="TextViewHeadline4.Compress" parent="TextAppearance.MaterialComponents.Headline4">
+    <style name="TextViewHeadline4.Compress" parent="TextAppearance.Material3.HeadlineLarge.Emphasized">
         <item name="android:textSize">32sp</item>
     </style>
 
-    <style name="TextViewHeadline4" parent="TextAppearance.MaterialComponents.Headline4" />
+    <style name="TextViewHeadline4" parent="TextAppearance.Material3.HeadlineLarge.Emphasized" />
 
-    <style name="TextViewHeadline5" parent="TextAppearance.MaterialComponents.Headline5" />
+    <style name="TextViewHeadline5" parent="TextAppearance.Material3.HeadlineSmall.Emphasized" />
 
-    <style name="TextViewCaption" parent="TextAppearance.MaterialComponents.Caption" />
+    <style name="TextViewCaption" parent="TextAppearance.Material3.BodySmall" />
 
-    <style name="TextViewHeadline6" parent="TextAppearance.MaterialComponents.Headline6" />
+    <style name="TextViewHeadline6" parent="TextAppearance.Material3.TitleLarge.Emphasized" />
 
-    <style name="TextViewHeadline3" parent="TextAppearance.MaterialComponents.Headline3" />
+    <style name="TextViewHeadline3" parent="TextAppearance.Material3.DisplayMedium.Emphasized" />
 
-    <style name="TextViewHeadline2" parent="TextAppearance.MaterialComponents.Headline2" />
+    <style name="TextViewHeadline2" parent="TextAppearance.Material3.DisplayLarge.Emphasized" />
 
-    <style name="TextViewSubtitle1" parent="TextAppearance.MaterialComponents.Subtitle1" />
+    <style name="TextViewSubtitle1" parent="TextAppearance.Material3.TitleMedium" />
 
-    <style name="TextViewSubtitle2" parent="TextAppearance.MaterialComponents.Subtitle2" />
+    <style name="TextViewSubtitle2" parent="TextAppearance.Material3.TitleSmall" />
 
-    <style name="TextViewBody1" parent="TextAppearance.MaterialComponents.Body1" />
+    <style name="TextViewBody1" parent="TextAppearance.Material3.BodyLarge" />
 
-    <style name="TextViewButton" parent="TextAppearance.MaterialComponents.Button" />
+    <style name="TextViewButton" parent="TextAppearance.Material3.LabelLarge.Emphasized" />
 
-    <style name="TextViewBody2" parent="TextAppearance.MaterialComponents.Body2" />
+    <style name="TextViewBody2" parent="TextAppearance.Material3.BodyMedium" />
 
-    <style name="TextViewOverline" parent="TextAppearance.MaterialComponents.Overline" />
+    <style name="TextViewOverline" parent="TextAppearance.Material3.LabelLarge.Emphasized" />
 
     <style name="TopCornerCardView">
         <item name="cornerFamilyTopLeft">rounded</item>
@@ -136,9 +137,9 @@
         <item name="android:gravity">center_vertical|end</item>
     </style>
 
-    <style name="MaterialAlertDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog" />
+    <style name="MaterialAlertDialogTheme" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog" />
 
-    <style name="AppTextAppearance.MaterialAlertDialog.Button" parent="Widget.MaterialComponents.Button.TextButton">
+    <style name="AppTextAppearance.MaterialAlertDialog.Button" parent="Widget.Material3Expressive.Button.TextButton">
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:padding">0dp</item>
@@ -154,27 +155,22 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="MaterialButtonTheme" parent="Widget.Material3.Button">
-        <item name="cornerRadius">6dp</item>
+    <style name="MaterialButtonTheme" parent="Widget.Material3Expressive.Button">
         <item name="iconGravity">textStart</item>
-        <item name="iconTint">?attr/colorControlNormal</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
-        <item name="android:textAppearance">@style/TextViewNormal</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:paddingTop">@dimen/button_padding_vertical</item>
-        <item name="android:paddingBottom">@dimen/button_padding_vertical</item>
+        <item name="android:minHeight">52dp</item>
     </style>
 
     <style name="BottomSheetStyle" parent="Widget.Material3.BottomSheet">
         <item name="paddingBottomSystemWindowInsets">false</item>
         <item name="android:maxWidth">@empty</item>
-        <item name="shapeAppearance">?attr/shapeAppearanceCornerMedium</item>
+        <item name="shapeAppearance">?attr/shapeAppearanceCornerExtraLarge</item>
     </style>
 
-    <style name="MaterialCardViewStroke">
+    <style name="MaterialCardViewStroke" parent="Widget.Material3.CardView.Filled">
         <item name="cardUseCompatPadding">true</item>
-        <item name="strokeWidth">1dp</item>
-        <item name="strokeColor">?android:attr/colorButtonNormal</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
         <item name="cardElevation">0dp</item>
     </style>
 
@@ -191,29 +187,30 @@
     <style name="SearchChipStyle" parent="Widget.Material3.Chip.Filter">
         <item name="android:checked">false</item>
         <item name="android:textSize">16sp</item>
-        <item name="checkedIconVisible">false</item>
+        <item name="checkedIconVisible">true</item>
         <item name="chipEndPadding">10dp</item>
-        <item name="chipMinHeight">40dp</item>
+        <item name="chipMinHeight">44dp</item>
+        <item name="chipCornerRadius">14dp</item>
         <item name="chipStartPadding">10dp</item>
     </style>
     <!--Bottom Sheet Dialog Style-->
-    <style name="BottomSheetDialogStyle" parent="Theme.Design.BottomSheetDialog">
+    <style name="BottomSheetDialogStyle" parent="Theme.Material3.DayNight.BottomSheetDialog">
         <item name="android:windowIsFloating">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowSoftInputMode">adjustResize|stateVisible</item>
     </style>
 
-    <style name="HomeActionButton" parent="Widget.Material3.Button.ElevatedButton.Icon">
-        <item name="android:paddingTop">16dp</item>
-        <item name="android:paddingBottom">16dp</item>
-        <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="shapeAppearanceOverlay">
-            @style/ShapeAppearanceOverlay.Material3.FloatingActionButton
-        </item>
-        <item name="iconPadding">16dp</item>
+    <style name="HomeActionButton" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="android:minHeight">68dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">24dp</item>
         <item name="iconGravity">start</item>
         <item name="android:gravity">start|center_vertical</item>
-        <item name="android:textAppearance">@style/TextViewBody2</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge.Emphasized</item>
     </style>
 
     <style name="CarTheme" parent="Theme.AppCompat.Light.NoActionBar">
@@ -223,6 +220,7 @@
     </style>
 
     <style name="Theme.RetroMusic.Dialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="materialButtonStyle">@style/MaterialButtonTheme</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowIsFloating">true</item>
         <item name="android:windowIsTranslucent">true</item>
@@ -256,10 +254,14 @@
         <item name="cornerSize">50%</item>
     </style>
 
-    <style name="Widget.Retro.Slider" parent="Widget.Material3.Slider.Legacy">
+    <style name="Widget.Retro.Slider" parent="Widget.Material3.Slider">
         <item name="labelBehavior">gone</item>
-        <item name="thumbRadius">6dp</item>
-        <item name="haloRadius">18dp</item>
+        <item name="thumbHeight">24dp</item>
+        <item name="thumbWidth">4dp</item>
+        <item name="trackHeight">10dp</item>
+        <item name="thumbTrackGapSize">4dp</item>
+        <item name="thumbElevation">0dp</item>
+        <item name="haloRadius">0dp</item>
     </style>
 
     <style name="Widget.Retro.MD3.Custom.Slider" parent="Widget.Material3.Slider">
@@ -271,5 +273,64 @@
         <item name="thumbElevation">0dp</item>
         <item name="background">@android:color/transparent</item>
         <item name="haloRadius">0dp</item>
+    </style>
+
+    <style name="ExpressiveTextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+    </style>
+
+    <style name="ExpressiveCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+    </style>
+
+    <style name="ExpressiveTransportShape" parent="">
+        <item name="cornerSize">35%</item>
+    </style>
+
+    <style name="ExpressiveTime" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="PlayGroupStart" parent="Widget.Material3Expressive.Button">
+        <item name="shapeAppearanceOverlay">@style/GroupStartShape</item>
+        <item name="iconSize">24dp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="PlayGroupEnd" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="shapeAppearanceOverlay">@style/GroupEndShape</item>
+        <item name="iconSize">22dp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="GroupStartShape" parent="">
+        <item name="cornerSize">50%</item>
+        <item name="cornerSizeTopRight">10dp</item>
+        <item name="cornerSizeBottomRight">10dp</item>
+    </style>
+    <style name="GroupEndShape" parent="">
+        <item name="cornerSize">50%</item>
+        <item name="cornerSizeTopLeft">10dp</item>
+        <item name="cornerSizeBottomLeft">10dp</item>
+    </style>
+    <style name="ExpressivePlaybackTrack" parent="Widget.Material3Expressive.Slider.Small">
+        <item name="labelBehavior">gone</item>
+        <item name="thumbHeight">28dp</item>
+        <item name="thumbWidth">4dp</item>
+        <item name="thumbTrackGapSize">5dp</item>
+        <item name="trackHeight">8dp</item>
+        <item name="trackStopIndicatorSize">3dp</item>
+        <item name="haloRadius">0dp</item>
+    </style>
+    <style name="CircleCoverMask" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="FlatCoverMask" parent="">
+        <item name="cornerSize">12dp</item>
+        <item name="cornerSizeTopLeft">42dp</item>
+        <item name="cornerSizeBottomRight">42dp</item>
     </style>
 </resources>

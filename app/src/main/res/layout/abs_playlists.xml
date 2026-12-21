@@ -8,12 +8,16 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/history"
+        app:cornerRadius="22dp"
+        app:backgroundTint="?attr/colorSecondaryContainer"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        app:iconTint="?attr/colorOnSecondaryContainer"
         style="@style/HomeActionButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginEnd="6dp"
         android:text="@string/history"
         app:icon="@drawable/ic_history"
         app:layout_constraintEnd_toStartOf="@+id/lastAdded"
@@ -23,6 +27,10 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/lastAdded"
+        app:cornerRadius="32dp"
+        app:backgroundTint="?attr/colorTertiaryContainer"
+        android:textColor="?attr/colorOnTertiaryContainer"
+        app:iconTint="?attr/colorOnTertiaryContainer"
         style="@style/HomeActionButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -36,11 +44,15 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/topPlayed"
+        app:cornerRadius="32dp"
+        app:backgroundTint="?attr/colorSurfaceContainerHigh"
+        android:textColor="?attr/colorOnSurface"
+        app:iconTint="?attr/colorOnSurface"
         style="@style/HomeActionButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="6dp"
         android:text="@string/my_top_tracks"
         app:icon="@drawable/ic_trending_up"
         app:layout_constraintEnd_toStartOf="@+id/actionShuffle"
@@ -50,10 +62,14 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/actionShuffle"
+        app:cornerRadius="22dp"
+        app:backgroundTint="?attr/colorPrimary"
+        android:textColor="?attr/colorOnPrimary"
+        app:iconTint="?attr/colorOnPrimary"
         style="@style/HomeActionButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:text="@string/shuffle"
         app:icon="@drawable/ic_shuffle"
         app:layout_constraintEnd_toEndOf="@+id/lastAdded"

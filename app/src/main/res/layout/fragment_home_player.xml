@@ -33,6 +33,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/title"
+        android:letterSpacing="-0.02"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="end"
@@ -41,7 +42,7 @@
         android:shadowDx="1"
         android:shadowDy="1"
         android:shadowRadius="2"
-        android:textAppearance="@style/TextViewHeadline5"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized"
         android:textColor="@color/md_white_1000"
         app:layout_constraintBottom_toTopOf="@id/text"
         app:layout_constraintEnd_toEndOf="parent"

@@ -25,7 +25,8 @@ import android.os.CountDownTimer
 import android.os.SystemClock
 import android.provider.Settings
 import android.widget.CheckBox
-import android.widget.SeekBar
+import com.google.android.material.slider.Slider
+import code.name.monkey.retromusic.extensions.accent
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -54,7 +55,7 @@ class SleepTimerDialog : DialogFragment() {
     private val binding get() = _binding!!
 
     private val shouldFinishLastSong: CheckBox get() = binding.shouldFinishLastSong
-    private val seekBar: SeekBar get() = binding.seekBar
+    private val seekBar: Slider get() = binding.seekBar
     private val timerDisplay: TextView get() = binding.timerDisplay
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -67,29 +68,16 @@ class SleepTimerDialog : DialogFragment() {
             isChecked = finishMusic
         }
         seekBar.apply {
-            addAccentColor()
-            seekArcProgress = PreferenceUtil.lastSleepTimerValue
+            accent()
+            seekArcProgress = PreferenceUtil.lastSleepTimerValue.coerceIn(1, 100)
+            value = seekArcProgress.toFloat()
             updateTimeDisplayTime()
-            progress = seekArcProgress
-        }
-
-        binding.seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar, i: Int, b: Boolean) {
-                if (i < 1) {
-                    seekBar.progress = 1
-                    return
-                }
-                seekArcProgress = i
+            addOnChangeListener { _, minutes, fromUser ->
+                seekArcProgress = minutes.toInt()
                 updateTimeDisplayTime()
+                if (fromUser) PreferenceUtil.lastSleepTimerValue = seekArcProgress
             }
-
-            override fun onStartTrackingTouch(seekBar: SeekBar) {
-            }
-
-            override fun onStopTrackingTouch(seekBar: SeekBar) {
-                PreferenceUtil.lastSleepTimerValue = seekArcProgress
-            }
-        })
+        }
 
         materialDialog(R.string.action_sleep_timer).apply {
             if (PreferenceUtil.nextSleepTimerElapsedRealTime > System.currentTimeMillis()) {
@@ -161,7 +149,7 @@ class SleepTimerDialog : DialogFragment() {
     }
 
     private fun updateTimeDisplayTime() {
-        timerDisplay.text = "$seekArcProgress min"
+        timerDisplay.text = getString(R.string.timer_minutes_value, seekArcProgress)
     }
 
     private fun makeTimerPendingIntent(flag: Int): PendingIntent {

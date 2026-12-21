@@ -70,7 +70,7 @@ class RestoreActivity : AppCompatActivity() {
             DynamicColors.applyToActivityIfAvailable(
                 this,
                 DynamicColorsOptions.Builder()
-                    .setThemeOverlay(com.google.android.material.R.style.ThemeOverlay_Material3_DynamicColors_DayNight)
+                    .setThemeOverlay(com.google.android.material.R.style.ThemeOverlay_Material3Expressive_DynamicColors_DayNight)
                     .build()
             )
         }
@@ -99,7 +99,7 @@ class RestoreActivity : AppCompatActivity() {
     }
 
     private fun setWidth() {
-        val width = resources.displayMetrics.widthPixels * 0.8
+        val width = resources.displayMetrics.widthPixels * 0.92
         binding.root.updateLayoutParams<ViewGroup.LayoutParams> { this.width = width.toInt() }
     }
 }

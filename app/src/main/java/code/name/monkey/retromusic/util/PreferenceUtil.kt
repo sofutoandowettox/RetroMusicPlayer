@@ -674,7 +674,7 @@ object PreferenceUtil {
 
     var nowPlayingScreen: NowPlayingScreen
         get() {
-            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, 0)
+            val id: Int = sharedPreferences.getInt(NOW_PLAYING_SCREEN_ID, NowPlayingScreen.MD3.id)
             for (nowPlayingScreen in NowPlayingScreen.values()) {
                 if (nowPlayingScreen.id == id) {
                     return nowPlayingScreen
@@ -824,6 +824,23 @@ object PreferenceUtil {
         } else {
             CoverLyricsType.OVER_COVER
         }
+
+    const val REVERB_AMOUNT = "reverb_amount"
+    val reverbAmount get() = sharedPreferences.getFloat(REVERB_AMOUNT, 0f)
+
+    const val REVERB_SIZE = "reverb_size"
+    val reverbSize get() = sharedPreferences.getFloat(REVERB_SIZE, 0.7f)
+    val linkedSpeed get() = sharedPreferences.getBoolean("linked_speed", playbackSpeed == playbackPitch)
+
+    fun saveEffects(speed: Float, pitch: Float, reverb: Float, size: Float, linked: Boolean) {
+        sharedPreferences.edit {
+            putFloat(PLAYBACK_SPEED, speed)
+            putFloat(PLAYBACK_PITCH, pitch)
+            putFloat(REVERB_AMOUNT, reverb)
+            putFloat(REVERB_SIZE, size)
+            putBoolean("linked_speed", linked)
+        }
+    }
 
     var playbackSpeed
         get() = sharedPreferences

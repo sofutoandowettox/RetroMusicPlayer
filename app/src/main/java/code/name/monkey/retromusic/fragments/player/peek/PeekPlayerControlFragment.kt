@@ -22,7 +22,6 @@ import android.widget.ImageButton
 import android.widget.TextView
 import code.name.monkey.appthemehelper.util.ATHUtil
 import code.name.monkey.appthemehelper.util.MaterialValueHelper
-import code.name.monkey.appthemehelper.util.TintHelper
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.databinding.FragmentPeekControlPlayerBinding
 import code.name.monkey.retromusic.extensions.accentColor
@@ -32,7 +31,7 @@ import code.name.monkey.retromusic.helper.MusicPlayerRemote
 import code.name.monkey.retromusic.helper.PlayPauseButtonOnClickHandler
 import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
-import android.widget.SeekBar
+import code.name.monkey.retromusic.views.PlaybackSlider
 
 /**
  * Created by hemanths on 2019-10-04.
@@ -43,7 +42,7 @@ class PeekPlayerControlFragment : AbsPlayerControlsFragment(R.layout.fragment_pe
     private var _binding: FragmentPeekControlPlayerBinding? = null
     private val binding get() = _binding!!
 
-    override val seekBar: SeekBar
+    override val progressSlider: PlaybackSlider
         get() = binding.progressSlider
 
     override val shuffleButton: ImageButton
@@ -86,7 +85,9 @@ class PeekPlayerControlFragment : AbsPlayerControlsFragment(R.layout.fragment_pe
             }
         binding.progressSlider.applyColor(controlsColor)
         volumeFragment?.setTintableColor(controlsColor)
-        binding.playPauseButton.setColorFilter(controlsColor, PorterDuff.Mode.SRC_IN)
+        binding.playPauseButton.setColorFilter(
+            com.google.android.material.color.MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorOnPrimary)
+        )
         binding.nextButton.setColorFilter(controlsColor, PorterDuff.Mode.SRC_IN)
         binding.previousButton.setColorFilter(controlsColor, PorterDuff.Mode.SRC_IN)
 
@@ -114,8 +115,6 @@ class PeekPlayerControlFragment : AbsPlayerControlsFragment(R.layout.fragment_pe
     }
 
     private fun setUpPlayPauseFab() {
-        TintHelper.setTintAuto(binding.playPauseButton, Color.WHITE, true)
-        TintHelper.setTintAuto(binding.playPauseButton, Color.BLACK, false)
         binding.playPauseButton.setOnClickListener(PlayPauseButtonOnClickHandler())
     }
 

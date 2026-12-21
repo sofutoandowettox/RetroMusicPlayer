@@ -14,16 +14,14 @@
  */
 package code.name.monkey.retromusic.fragments.base
 
-import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.graphics.PorterDuff
 import android.os.Bundle
 import android.view.View
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
-import android.view.animation.LinearInterpolator
 import android.widget.ImageButton
-import android.widget.SeekBar
+import code.name.monkey.retromusic.views.PlaybackSlider
 import android.widget.TextView
 import androidx.annotation.LayoutRes
 import androidx.core.view.isVisible
@@ -60,9 +58,7 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
 
     private var isSeeking = false
 
-    open val progressSlider: Slider? = null
-
-    open val seekBar: SeekBar? = null
+    open val progressSlider: PlaybackSlider? = null
 
     abstract val shuffleButton: ImageButton
 
@@ -76,29 +72,8 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
 
     open val songCurrentProgress: TextView? = null
 
-    private var progressAnimator: ObjectAnimator? = null
-
     override fun onUpdateProgressViews(progress: Int, total: Int) {
-        if (seekBar == null) {
-            progressSlider?.valueTo = total.toFloat()
-
-            progressSlider?.value =
-                progress.toFloat().coerceIn(progressSlider?.valueFrom, progressSlider?.valueTo)
-        } else {
-            seekBar?.max = total
-
-            if (isSeeking) {
-                seekBar?.progress = progress
-            } else {
-                progressAnimator =
-                    ObjectAnimator.ofInt(seekBar, "progress", progress).apply {
-                        duration = SLIDER_ANIMATION_TIME
-                        interpolator = LinearInterpolator()
-                        start()
-                    }
-
-            }
-        }
+        progressSlider?.updatePlayback(progress, total)
         songTotalTime?.text = MusicUtil.getReadableDurationString(total.toLong())
         songCurrentProgress?.text = MusicUtil.getReadableDurationString(progress.toLong())
     }
@@ -116,24 +91,11 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
                 onStopTrackingTouch(slider.value.toInt())
             }
         })
-
-        seekBar?.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                onProgressChange(progress, fromUser)
-            }
-
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {
-                onStartTrackingTouch()
-            }
-
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {
-                onStopTrackingTouch(seekBar?.progress ?: 0)
-            }
-        })
     }
 
     private fun onProgressChange(value: Int, fromUser: Boolean) {
         if (fromUser) {
+            if (!isSeeking) MusicPlayerRemote.seekTo(value)
             onUpdateProgressViews(value, MusicPlayerRemote.songDurationMillis)
         }
     }
@@ -141,7 +103,6 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
     private fun onStartTrackingTouch() {
         isSeeking = true
         progressViewUpdateHelper.stop()
-        progressAnimator?.cancel()
     }
 
     private fun onStopTrackingTouch(value: Int) {
@@ -192,6 +153,8 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
 
     override fun onStart() {
         super.onStart()
+        progressSlider?.clearOnChangeListeners()
+        progressSlider?.clearOnSliderTouchListeners()
         setUpProgressSlider()
         setUpPrevNext()
         setUpShuffleButton()
@@ -274,7 +237,4 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
         progressViewUpdateHelper.stop()
     }
 
-    companion object {
-        const val SLIDER_ANIMATION_TIME: Long = 400
-    }
 }

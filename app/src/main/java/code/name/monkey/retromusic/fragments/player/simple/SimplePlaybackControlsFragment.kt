@@ -129,7 +129,10 @@ class SimplePlaybackControlsFragment :
         }
     }
 
+    override val progressSlider get() = binding.progressSlider
+
     override fun onUpdateProgressViews(progress: Int, total: Int) {
+        progressSlider.updatePlayback(progress, total)
         binding.songCurrentProgress.text = String.format(
             "%s / %s",
             MusicUtil.getReadableDurationString(progress.toLong()),

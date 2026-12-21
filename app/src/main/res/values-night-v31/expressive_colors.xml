@@ -1,0 +1,8 @@
+<resources>
+    <color name="expressive_primary_container">@android:color/system_accent1_700</color>
+    <color name="expressive_primary_ink">@android:color/system_accent1_50</color>
+    <color name="expressive_secondary_container">@android:color/system_accent2_700</color>
+    <color name="expressive_secondary_ink">@android:color/system_accent2_50</color>
+    <color name="expressive_tertiary_container">@android:color/system_accent3_700</color>
+    <color name="expressive_tertiary_ink">@android:color/system_accent3_50</color>
+</resources>

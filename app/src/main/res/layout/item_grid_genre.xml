@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="24dp"
     app:cardUseCompatPadding="true">
 
     <com.google.android.material.textview.MaterialTextView
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp"
-        android:textAppearance="@style/TextViewSubtitle1"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
         tools:text="@tools:sample/full_names" />
 
 </com.google.android.material.card.MaterialCardView>

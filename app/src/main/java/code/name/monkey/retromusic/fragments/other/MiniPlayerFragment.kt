@@ -17,19 +17,14 @@ package code.name.monkey.retromusic.fragments.other
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
-import android.text.SpannableStringBuilder
-import android.text.style.ForegroundColorSpan
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
-import androidx.core.text.toSpannable
 import androidx.core.view.isVisible
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.databinding.FragmentMiniPlayerBinding
 import code.name.monkey.retromusic.extensions.accentColor
 import code.name.monkey.retromusic.extensions.show
-import code.name.monkey.retromusic.extensions.textColorPrimary
-import code.name.monkey.retromusic.extensions.textColorSecondary
 import code.name.monkey.retromusic.fragments.base.AbsMusicServiceFragment
 import code.name.monkey.retromusic.glide.RetroGlideExtension
 import code.name.monkey.retromusic.glide.RetroGlideExtension.songCoverOptions
@@ -93,20 +88,9 @@ open class MiniPlayerFragment : AbsMusicServiceFragment(R.layout.fragment_mini_p
     private fun updateSongTitle() {
         val song = MusicPlayerRemote.currentSong
 
-        val builder = SpannableStringBuilder()
-
-        val title = song.title.toSpannable()
-        title.setSpan(ForegroundColorSpan(textColorPrimary()), 0, title.length, 0)
-
-        // Format artist names using ArtistSeparator
-        val formattedArtistName = ArtistSeparator.split(song.artistName).joinToString(", ")
-        val text = formattedArtistName.toSpannable()
-        text.setSpan(ForegroundColorSpan(textColorSecondary()), 0, text.length, 0)
-
-        builder.append(title).append(" • ").append(text)
-
         binding.miniPlayerTitle.isSelected = true
-        binding.miniPlayerTitle.text = builder
+        binding.miniPlayerTitle.text = song.title
+        binding.miniPlayerArtist.text = ArtistSeparator.split(song.artistName).joinToString(", ")
     }
 
     private fun updateSongCover() {
@@ -122,6 +106,10 @@ open class MiniPlayerFragment : AbsMusicServiceFragment(R.layout.fragment_mini_p
         updateSongTitle()
         updateSongCover()
         updatePlayPauseDrawableState()
+    }
+
+    override fun onAlbumArtworkChanged(albumId: Long) {
+        if (MusicPlayerRemote.currentSong.albumId == albumId) updateSongCover()
     }
 
     override fun onPlayingMetaChanged() {

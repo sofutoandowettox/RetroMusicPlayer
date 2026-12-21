@@ -1,0 +1,15 @@
+<resources>
+    <string name="sound_effects">Эффекты звука</string>
+    <string name="preset_slow">Замедлить</string>
+    <string name="preset_fast">Ускорить</string>
+    <string name="room_reverb">Реверберация</string>
+    <string name="reverb_crossfade">Для реверберации отключите плавный переход между треками</string>
+    <string name="choose_album_cover">Выбрать обложку альбома</string>
+    <string name="reset_album_cover">Вернуть исходную обложку</string>
+    <string name="cover_failed">Не удалось сохранить обложку</string>
+    <string name="pause_effect_player">Пауза</string>
+    <string name="preset_room">Slowed + Reverb</string>
+    <string name="room_size">Размер комнаты</string>
+    <string name="link_pitch">Связать скорость и высоту</string>
+    <string name="timer_minutes_value">%1$d мин</string>
+</resources>

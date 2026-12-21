@@ -23,16 +23,19 @@
         app:layout_constraintTop_toTopOf="@id/progressSlider"
         tools:text="@tools:sample/date/hhmmss" />
 
-    <com.google.android.material.slider.Slider
+    <code.name.monkey.retromusic.views.PlaybackSlider
         android:id="@+id/progressSlider"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="2dp"
         android:background="@android:color/transparent"
         style="@style/Widget.Retro.MD3.Custom.Slider"
+        app:trackHeight="8dp"
+        app:thumbHeight="32dp"
         app:layout_constraintEnd_toStartOf="@id/songTotalTime"
         app:layout_constraintStart_toEndOf="@id/songCurrentProgress"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_container"
+        app:layout_constraintBottom_toTopOf="@id/playPauseCard"
         tools:progress="20" />
 
     <com.google.android.material.textview.MaterialTextView
@@ -54,13 +57,14 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/playPauseCard"
+        app:layout_constraintBottom_toTopOf="@id/progressSlider"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/progressSlider">
+        app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
+            android:fontFamily="sans-serif-black"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -72,7 +76,7 @@
             android:paddingHorizontal="16dp"
             android:scrollHorizontally="true"
             android:singleLine="true"
-            android:textAppearance="@style/TextViewHeadline5"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium.Emphasized"
             android:textColor="?android:attr/textColorPrimary"
             android:textStyle="bold"
             tools:text="@tools:sample/lorem/random" />
@@ -81,7 +85,7 @@
             android:id="@+id/text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="2dp"
             android:ellipsize="marquee"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -91,7 +95,7 @@
             android:paddingHorizontal="16dp"
             android:scrollHorizontally="true"
             android:singleLine="true"
-            android:textAppearance="@style/TextViewSubtitle2"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
             android:textColor="?android:attr/textColorSecondary"
             app:layout_constrainedWidth="true"
             tools:text="@tools:sample/full_names" />
@@ -115,14 +119,15 @@
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/previousButton"
+        android:contentDescription="@string/action_previous"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@null"
+        android:background="@drawable/transport_previous"
         android:padding="16dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseCard"
         app:layout_constraintEnd_toStartOf="@id/playPauseCard"
-        app:layout_constraintStart_toEndOf="@+id/repeatButton"
+        android:layout_marginEnd="4dp"
         app:layout_constraintTop_toTopOf="@+id/playPauseCard"
         app:srcCompat="@drawable/ic_skip_previous_outline"
         tools:backgroundTint="?colorPrimaryDark"
@@ -131,36 +136,41 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/playPauseCard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="96dp"
+        android:layout_height="72dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
         app:cardBackgroundColor="?colorSecondary"
         app:cardCornerRadius="40dp"
         app:layout_constraintBottom_toTopOf="@id/songInfo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_container"
+        app:layout_constraintTop_toBottomOf="@id/progressSlider"
         tools:tint="@color/md_black_1000">
 
         <ImageButton
             android:id="@+id/playPauseButton"
+            android:contentDescription="@string/action_play_pause"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@color/transparent"
-            android:padding="28dp"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
             app:srcCompat="@drawable/ic_pause_outline_small"
             tools:tint="@color/md_black_1000" />
     </com.google.android.material.card.MaterialCardView>
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/nextButton"
+        android:contentDescription="@string/action_next"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@null"
+        android:background="@drawable/transport_next"
         android:padding="16dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/playPauseCard"
-        app:layout_constraintEnd_toStartOf="@+id/shuffleButton"
+        android:layout_marginStart="4dp"
         app:layout_constraintStart_toEndOf="@+id/playPauseCard"
         app:layout_constraintTop_toTopOf="@+id/playPauseCard"
         app:srcCompat="@drawable/ic_skip_next_outline"
@@ -170,12 +180,12 @@
 
     <ImageButton
         android:id="@+id/shuffleButton"
+        android:contentDescription="@string/action_toggle_shuffle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
+        android:layout_marginHorizontal="2dp"
         android:background="@null"
-        android:padding="16dp"
-        android:paddingVertical="16dp"
+        android:padding="12dp"
         android:src="@drawable/ic_shuffle"
         app:layout_constraintBottom_toBottomOf="@+id/nextButton"
         app:layout_constraintEnd_toEndOf="parent"
@@ -186,12 +196,12 @@
 
     <ImageButton
         android:id="@+id/repeatButton"
+        android:contentDescription="@string/action_cycle_repeat"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
+        android:layout_marginHorizontal="2dp"
         android:background="@null"
-        android:padding="16dp"
-        android:paddingVertical="16dp"
+        android:padding="12dp"
         android:src="@drawable/ic_repeat"
         app:layout_constraintBottom_toBottomOf="@+id/previousButton"
         app:layout_constraintEnd_toStartOf="@id/shuffleButton"

@@ -19,8 +19,8 @@
     <View
         android:id="@+id/mask"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#20000000" />
+        android:layout_height="match_parent"
+        android:background="#99000000" />
 
     <include layout="@layout/shadow_statusbar_toolbar" />
 
@@ -34,6 +34,7 @@
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
+            android:letterSpacing="-0.02"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -44,7 +45,7 @@
             android:paddingHorizontal="24dp"
             android:scrollHorizontally="true"
             android:singleLine="true"
-            android:textAppearance="@style/TextViewHeadline6"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
             android:textColor="?android:attr/textColorPrimary"
             android:textStyle="bold"
             tools:text="@tools:sample/lorem" />
@@ -98,6 +99,8 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/playerToolbar"
             style="@style/Toolbar"
+            android:background="@drawable/player_frost"
+            android:layout_marginHorizontal="12dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"

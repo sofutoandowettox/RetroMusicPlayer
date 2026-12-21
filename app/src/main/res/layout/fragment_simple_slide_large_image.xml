@@ -30,7 +30,7 @@
         android:layout_marginBottom="@dimen/mi_baseline"
         android:layout_weight="1"
         android:gravity="center"
-        android:scaleType="center"
+        android:scaleType="fitCenter"
         app:layout_parallaxFactor="0.75"
         tools:ignore="ContentDescription"
         tools:srcCompat="@tools:sample/backgrounds/scenic[4]" />
@@ -42,7 +42,7 @@
         android:layout_marginTop="@dimen/mi_baseline"
         android:fontFamily="sans-serif-medium"
         android:gravity="center"
-        android:textAppearance="@style/TextViewHeadline5"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized"
         tools:ignore="UnusedAttribute"
         tools:text="Lorem ipsum" />
 
@@ -52,7 +52,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/mi_baseline"
         android:gravity="center"
-        android:textAppearance="@style/TextViewSubtitle1"
-        tools:text="Lorem ipsum dolor sit amet, consectetur, adipisci velit, …" />
+        android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+        tools:text="Lorem ipsum dolor sit amet, consectetur, adipisci velit, вЂ¦" />
 
 </com.heinrichreimersoftware.materialintro.view.parallax.ParallaxLinearLayout>

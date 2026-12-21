@@ -6,7 +6,8 @@
     android:layout_height="wrap_content"
     android:padding="@dimen/padding_album_cover">
 
-    <androidx.appcompat.widget.AppCompatImageView
+    <com.google.android.material.imageview.ShapeableImageView
+        app:shapeAppearanceOverlay="@style/FlatCoverMask"
         android:id="@+id/player_image"
         android:layout_width="0dp"
         android:layout_height="0dp"

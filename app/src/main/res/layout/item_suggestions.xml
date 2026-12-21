@@ -13,7 +13,7 @@
         android:background="?rectSelector"
         android:padding="16dp"
         android:text="@string/suggestion_songs"
-        android:textAppearance="@style/TextViewHeadline6"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized"
         android:textStyle="bold"
         app:layout_constrainedWidth="true"
         app:layout_constraintStart_toStartOf="parent"
@@ -154,10 +154,10 @@
             android:padding="8dp"
             android:text="@string/new_music_mix"
             android:textAppearance="@style/TextViewNormal"
-            android:textSize="32sp"
+            android:textSize="28sp"
             android:textStyle="bold"
             app:autoSizeMaxTextSize="32sp"
-            app:autoSizeMinTextSize="24sp"
+            app:autoSizeMinTextSize="14sp"
             app:autoSizeStepGranularity="1sp" />
     </com.google.android.material.card.MaterialCardView>
 

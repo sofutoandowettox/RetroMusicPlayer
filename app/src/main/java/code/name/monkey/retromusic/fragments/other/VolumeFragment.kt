@@ -67,6 +67,7 @@ class VolumeFragment : Fragment(), Slider.OnChangeListener, OnAudioVolumeChanged
         }
         audioVolumeObserver?.register(AudioManager.STREAM_MUSIC, this)
 
+        binding.volumeSeekBar.removeOnChangeListener(this)
         val audioManager = audioManager
         binding.volumeSeekBar.valueTo =
             audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).toFloat()
@@ -90,6 +91,7 @@ class VolumeFragment : Fragment(), Slider.OnChangeListener, OnAudioVolumeChanged
     }
 
     override fun onValueChange(slider: Slider, value: Float, fromUser: Boolean) {
+        if (!fromUser) return
         val audioManager = audioManager
         audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, value.toInt(), 0)
         setPauseWhenZeroVolume(value < 1f)

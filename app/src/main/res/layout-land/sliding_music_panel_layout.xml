@@ -12,7 +12,7 @@
 
         <code.name.monkey.retromusic.views.TintedNavigationRailView
             android:id="@+id/navigationView"
-            style="@style/Widget.Material3.NavigationRailView"
+            style="@style/Widget.Material3Expressive.NavigationRailView"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             app:itemHorizontalTranslationEnabled="false"

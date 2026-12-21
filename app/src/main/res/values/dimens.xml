@@ -11,9 +11,9 @@
 
     <dimen name="list_item_image_icon_padding">8dp</dimen>
 
-    <dimen name="mini_player_height">56dp</dimen>
+    <dimen name="mini_player_height">76dp</dimen>
     <dimen name="bottom_nav_height">80dp</dimen>
-    <dimen name="bottom_nav_mini_player_height">136dp</dimen>
+    <dimen name="bottom_nav_mini_player_height">156dp</dimen>
 
     <dimen name="app_widget_classic_height">96dp</dimen>
     <dimen name="app_widget_classic_image_size">96dp</dimen>
@@ -53,14 +53,14 @@
     <dimen name="slider_track_height">3dp</dimen>
     <dimen name="adaptive_icon_size">46dp</dimen>
     <dimen name="adaptive_icon_padding">12dp</dimen>
-    <dimen name="about_card_radius">16dp</dimen>
+    <dimen name="about_card_radius">28dp</dimen>
 
     <dimen name="normal_lyrics_padding">20dp</dimen>
     <dimen name="lyrics_text_size">18sp</dimen>
     <dimen name="indicator_radius">10dp</dimen>
     <dimen name="lyrics_dialog_radius">20dp</dimen>
 
-    <dimen name="m3_card_corner_radius">16dp</dimen>
+    <dimen name="m3_card_corner_radius">24dp</dimen>
     <dimen name="m3_card_medium_radius">24dp</dimen>
     <dimen name="m3_card_large_radius">40dp</dimen>
     <dimen name="m3_dialog_corner_size">28dp</dimen>

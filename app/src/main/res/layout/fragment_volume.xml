@@ -25,12 +25,13 @@
 
     <com.google.android.material.slider.Slider
         android:id="@+id/volumeSeekBar"
+        android:contentDescription="@string/volume"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:maxHeight="2dp"
-        style="@style/Widget.Retro.Slider"
-        android:progressDrawable="@drawable/color_progress_seek"
+        app:trackHeight="8dp"
+        style="@style/Widget.Material3Expressive.Slider.Small"
+        app:labelBehavior="gone"
         app:layout_constraintBottom_toBottomOf="@+id/volumeDown"
         app:layout_constraintEnd_toStartOf="@+id/volumeUp"
         app:layout_constraintHorizontal_bias="0.5"

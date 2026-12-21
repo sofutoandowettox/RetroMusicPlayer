@@ -12,71 +12,294 @@
   ~ See the GNU General Public License for more details.
   -->
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingHorizontal="16dp"
-    android:paddingVertical="16dp">
+    android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/playback_speed_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="3"
-        android:text="@string/playback_speed"
-        android:textAppearance="@style/TextViewBody1" />
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp">
 
-    <com.google.android.material.slider.Slider
-        android:id="@+id/playback_speed_slider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="3"
-        android:stepSize="0.05"
-        android:valueFrom="0.25"
-        android:valueTo="4.00"
-        app:labelBehavior="gone"
-        app:tickVisible="false" />
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="32dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium.Emphasized"
+            android:text="@string/sound_effects" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preset_room"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="true"
+                android:text="@string/preset_room" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preset_soft"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="true"
+                android:text="@string/preset_soft" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preset_night"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="true"
+                android:text="@string/preset_night" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preset_dream"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="true"
+                android:text="@string/preset_dream" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preset_slow"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="true"
+                android:text="@string/preset_slow" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/preset_fast"
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="true"
+                android:text="@string/preset_fast" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/speed_value"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:textAppearance="@style/TextViewBody1"
-        tools:text="1.00" />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/playback_speed"
+                android:textAppearance="@style/TextViewBody1" />
 
-    <TextView
-        android:id="@+id/playback_pitch_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_weight="3"
-        android:text="@string/playback_pitch"
-        android:textAppearance="@style/TextViewBody1" />
+            <TextView
+                android:id="@+id/speed_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textAppearance="@style/TextViewBody1" />
+        </LinearLayout>
 
-    <com.google.android.material.slider.Slider
-        android:id="@+id/playback_pitch_slider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="3"
-        android:stepSize="0.05"
-        android:valueFrom="0.50"
-        android:valueTo="2.00"
-        app:labelBehavior="gone"
-        app:tickVisible="false" />
+        <com.google.android.material.slider.Slider
+            android:id="@+id/playback_speed_slider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/playback_speed"
+            android:stepSize="0.01"
+            android:valueFrom="0.25"
+            android:valueTo="4"
+            app:trackHeight="16dp"
+            app:labelBehavior="gone"
+            app:tickVisible="false" />
 
-    <TextView
-        android:id="@+id/pitch_value"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:textAppearance="@style/TextViewBody1"
-        tools:text="1.00" />
-</LinearLayout>
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/link_pitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/link_pitch" />
+        <LinearLayout
+            android:id="@+id/pitch_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/playback_pitch"
+                    android:textAppearance="@style/TextViewBody1" />
+
+                <TextView
+                    android:id="@+id/pitch_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:textAppearance="@style/TextViewBody1" />
+            </LinearLayout>
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/playback_pitch_slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/playback_pitch"
+                android:stepSize="0.01"
+                android:valueFrom="0.5"
+                android:valueTo="2"
+                app:trackHeight="16dp"
+                app:labelBehavior="gone"
+                app:tickVisible="false" />
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/room_reverb"
+                android:textAppearance="@style/TextViewBody1" />
+
+            <TextView
+                android:id="@+id/reverb_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textAppearance="@style/TextViewBody1" />
+        </LinearLayout>
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/playback_reverb_slider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/room_reverb"
+            android:stepSize="0.01"
+            android:valueFrom="0"
+            android:valueTo="1"
+            app:trackHeight="16dp"
+            app:labelBehavior="gone"
+            app:tickVisible="false" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/room_size"
+                android:textAppearance="@style/TextViewBody1" />
+
+            <TextView
+                android:id="@+id/size_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textAppearance="@style/TextViewBody1" />
+        </LinearLayout>
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/room_size_slider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/room_size"
+            android:stepSize="0.01"
+            android:valueFrom="0"
+            android:valueTo="0.95"
+            app:trackHeight="16dp"
+            app:labelBehavior="gone"
+            app:tickVisible="false" />
+
+        <TextView
+            android:id="@+id/crossfade_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/reverb_crossfade" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reset_effects"
+                style="@style/Widget.Material3Expressive.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="false"
+                android:text="@string/reset_action" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancel_effects"
+                style="@style/Widget.Material3Expressive.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="false"
+                android:text="@android:string/cancel" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save_effects"
+                style="@style/Widget.Material3Expressive.Button"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingHorizontal="4dp"
+                android:layout_marginHorizontal="2dp"
+                android:checkable="false"
+                android:text="@string/save" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

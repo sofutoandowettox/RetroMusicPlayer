@@ -597,9 +597,9 @@ public final class ToolbarContentTintHelper {
     private static void tintShareIconIfPresent(int color, MenuItem item) {
         if (item.getActionView() != null) {
             final View actionView = item.getActionView();
-            final View expandActivitiesButton = actionView.findViewById(com.google.android.material.R.id.expand_activities_button);
+            final View expandActivitiesButton = actionView.findViewById(androidx.appcompat.R.id.expand_activities_button);
             if (expandActivitiesButton != null) {
-                final ImageView image = expandActivitiesButton.findViewById(com.google.android.material.R.id.image);
+                final ImageView image = expandActivitiesButton.findViewById(androidx.appcompat.R.id.image);
                 if (image != null) {
                     final Drawable drawable = image.getDrawable();
                     final Drawable wrapped = DrawableCompat.wrap(drawable);

@@ -22,28 +22,28 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/playAction"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        style="@style/PlayGroupStart"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginEnd="4dp"
+        android:layout_marginEnd="2dp"
         android:layout_weight="1"
-        android:paddingVertical="10dp"
+        android:minHeight="60dp"
+        android:paddingVertical="12dp"
         android:text="@string/action_play_all"
-        android:textAppearance="@style/TextViewButton"
-        android:textColor="?android:attr/textColorPrimary"
-        app:backgroundTint="?attr/colorSurface"
+        android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
         app:icon="@drawable/ic_play_arrow" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/shuffleAction"
-        style="@style/Widget.Material3.Button.Icon"
+        style="@style/PlayGroupEnd"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginStart="4dp"
+        android:layout_marginStart="2dp"
         android:layout_weight="1"
-        android:paddingVertical="10dp"
+        android:minHeight="60dp"
+        android:paddingVertical="12dp"
         android:text="@string/shuffle"
-        android:textAppearance="@style/TextViewButton"
+        android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
         app:icon="@drawable/ic_shuffle" />
 
 </LinearLayout>

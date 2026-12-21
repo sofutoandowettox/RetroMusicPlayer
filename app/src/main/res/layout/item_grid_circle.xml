@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="2dp"
-    android:background="?rectSelector"
+    android:layout_margin="5dp"
+    android:background="@drawable/expressive_grid"
     android:padding="4dp"
     tools:ignore="MissingPrefix">
 
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:singleLine="true"
-            android:textAppearance="@style/TextViewSubtitle1"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
             android:textStyle="bold"
             tools:text="@tools:sample/full_names" />
 

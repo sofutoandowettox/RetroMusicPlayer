@@ -15,7 +15,6 @@
 package code.name.monkey.retromusic.helper
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.*
 import android.database.Cursor
 import android.net.Uri
@@ -112,8 +111,7 @@ object MusicPlayerRemote : KoinComponent {
 
     fun bindToService(context: Context, callback: ServiceConnection): ServiceToken? {
 
-        val realActivity = (context as Activity).parent ?: context
-        val contextWrapper = ContextWrapper(realActivity)
+        val contextWrapper = ContextWrapper(context.applicationContext)
         val intent = Intent(contextWrapper, MusicService::class.java)
 
         // https://issuetracker.google.com/issues/76112072#comment184

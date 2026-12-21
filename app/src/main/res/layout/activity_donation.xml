@@ -41,9 +41,10 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:clickable="true"
-                android:elevation="4dp"
+                app:cardBackgroundColor="?attr/colorSecondaryContainer"
+                app:cardElevation="0dp"
                 android:focusable="true"
-                app:cardCornerRadius="8dp"
+                app:cardCornerRadius="32dp"
                 app:cardUseCompatPadding="true">
 
                 <ImageView
@@ -62,7 +63,7 @@
                     android:layout_marginTop="96dp"
                     android:text="Ko-fi"
                     android:paddingBottom="16dp"
-                    android:textAppearance="?textAppearanceLabelMedium"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
                     tools:ignore="HardcodedText" />
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

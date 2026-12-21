@@ -18,10 +18,10 @@ class ErrorActivity : AppCompatActivity() {
     private val reportPrefix = "bug_report-"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(cat.ereza.customactivityoncrash.R.layout.customactivityoncrash_default_error_activity)
+        setContentView(R.layout.activity_error)
 
         val restartButton =
-            findViewById<Button>(cat.ereza.customactivityoncrash.R.id.customactivityoncrash_error_activity_restart_button)
+            findViewById<Button>(R.id.restartApp)
 
         val config = CustomActivityOnCrash.getConfigFromIntent(intent)
         if (config == null) {
@@ -36,7 +36,7 @@ class ErrorActivity : AppCompatActivity() {
             )
         }
         val moreInfoButton =
-            findViewById<Button>(cat.ereza.customactivityoncrash.R.id.customactivityoncrash_error_activity_more_info_button)
+            findViewById<Button>(R.id.errorInfo)
 
         moreInfoButton.setOnClickListener { //We retrieve all the error data and show it
             MaterialAlertDialogBuilder(this@ErrorActivity)
@@ -70,7 +70,7 @@ class ErrorActivity : AppCompatActivity() {
         }
         val errorActivityDrawableId = config.errorDrawable
         val errorImageView =
-            findViewById<ImageView>(cat.ereza.customactivityoncrash.R.id.customactivityoncrash_error_activity_image)
+            findViewById<ImageView>(R.id.errorImage)
         if (errorActivityDrawableId != null) {
             errorImageView.setImageResource(
                 errorActivityDrawableId

@@ -112,6 +112,7 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/repeatButton"
+                android:contentDescription="@string/action_cycle_repeat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="?attr/roundSelector"
@@ -130,6 +131,7 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/shuffleButton"
+                android:contentDescription="@string/action_toggle_shuffle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="?attr/roundSelector"

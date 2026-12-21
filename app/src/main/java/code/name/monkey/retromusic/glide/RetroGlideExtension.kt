@@ -39,12 +39,18 @@ import java.io.File
 
 object RetroGlideExtension {
 
-    private val DEFAULT_ARTIST_IMAGE
-        get() = R.drawable.default_artist_art
-    private val DEFAULT_SONG_IMAGE: Int
-        get() = R.drawable.default_audio_art
+    private val sleeves = intArrayOf(
+        R.drawable.sleeve_sun, R.drawable.sleeve_bloom, R.drawable.sleeve_echo,
+        R.drawable.sleeve_orbit, R.drawable.sleeve_pulse, R.drawable.sleeve_dusk
+    )
+
+    // Keep tracks from one album visually consistent, including after a rescan.
+    private fun fallbackArt(song: Song): Int {
+        val hash = song.albumName.hashCode() * 31 + song.albumArtist.hashCode()
+        return sleeves[(hash and Int.MAX_VALUE) % sleeves.size]
+    }
     private val DEFAULT_ALBUM_IMAGE
-        get() = R.drawable.default_album_art
+        get() = R.drawable.sleeve_dusk
     private val DEFAULT_ERROR_IMAGE_BANNER
         get() = R.drawable.material_design_default
 
@@ -58,6 +64,7 @@ object RetroGlideExtension {
     }
 
     private fun getSongModel(song: Song, ignoreMediaStore: Boolean): Any {
+        AlbumArtwork.get(song.albumId)?.let { return it }
         return if (ignoreMediaStore) {
             AudioFileCover(song.data)
         } else {
@@ -102,8 +109,8 @@ object RetroGlideExtension {
     ): RequestBuilder<T> {
         return diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY_ARTIST)
             .priority(Priority.LOW)
-            .error(getDrawable(DEFAULT_ARTIST_IMAGE))
-            .placeholder(getDrawable(DEFAULT_ARTIST_IMAGE))
+            .error(ArtistMonogram(artist.name))
+            .placeholder(ArtistMonogram(artist.name))
             .override(SIZE_ORIGINAL, SIZE_ORIGINAL)
             .signature(createSignature(artist))
     }
@@ -112,8 +119,8 @@ object RetroGlideExtension {
         song: Song
     ): RequestBuilder<T> {
         return diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
-            .error(getDrawable(DEFAULT_SONG_IMAGE))
-            .placeholder(getDrawable(DEFAULT_SONG_IMAGE))
+            .error(fallbackArt(song))
+            .placeholder(fallbackArt(song))
             .signature(createSignature(song))
     }
 
@@ -128,8 +135,8 @@ object RetroGlideExtension {
         song: Song
     ): RequestBuilder<T> {
         return diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
-            .error(ContextCompat.getDrawable(getContext(), DEFAULT_ALBUM_IMAGE))
-            .placeholder(ContextCompat.getDrawable(getContext(), DEFAULT_ALBUM_IMAGE))
+            .error(fallbackArt(song))
+            .placeholder(fallbackArt(song))
             .signature(createSignature(song))
     }
 

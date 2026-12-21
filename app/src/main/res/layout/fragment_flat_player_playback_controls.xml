@@ -9,6 +9,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songCurrentProgress"
+        android:textAppearance="@style/ExpressiveTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -21,22 +22,18 @@
         app:layout_constraintTop_toTopOf="@id/progressSlider"
         tools:text="@tools:sample/date/hhmmss" />
 
-    <androidx.appcompat.widget.AppCompatSeekBar
+    <code.name.monkey.retromusic.views.PlaybackSlider
         android:id="@+id/progressSlider"
+        style="@style/ExpressivePlaybackTrack"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:maxHeight="2dp"
-        android:paddingVertical="@dimen/seekbar_padding"
-        android:progressDrawable="@drawable/color_progress_seek"
-        android:splitTrack="false"
-        android:thumb="@drawable/switch_square"
         app:layout_constraintEnd_toStartOf="@id/songTotalTime"
         app:layout_constraintStart_toEndOf="@id/songCurrentProgress"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:progress="20" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songTotalTime"
+        android:textAppearance="@style/ExpressiveTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
@@ -57,11 +54,12 @@
         android:layout_gravity="center"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:background="@color/md_red_500"
+        android:background="@drawable/expressive_badge"
         android:ellipsize="end"
         android:maxLines="1"
-        android:padding="4dp"
-        android:textAllCaps="true"
+        android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp"
         app:layout_constrainedWidth="true"
@@ -78,12 +76,13 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:background="@color/md_red_500"
+        android:background="@drawable/expressive_badge"
         android:ellipsize="end"
-        android:letterSpacing="0.1"
+        android:letterSpacing="0"
         android:maxLines="1"
-        android:padding="4dp"
-        android:textAllCaps="true"
+        android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+        android:textAllCaps="false"
         android:textAppearance="@style/TextViewBody2"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -113,19 +112,20 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:background="@color/md_red_500"
+            android:background="@drawable/expressive_badge"
             android:clickable="true"
             android:ellipsize="marquee"
             android:focusable="true"
-            android:fontFeatureSettings="smcp"
+            android:includeFontPadding="false"
             android:freezesText="true"
             android:gravity="center"
-            android:letterSpacing="0.2"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
             android:marqueeRepeatLimit="marquee_forever"
-            android:padding="4dp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
             android:scrollHorizontally="true"
             android:singleLine="true"
-            android:textAllCaps="true"
+            android:textAllCaps="false"
             android:textStyle="bold"
             tools:text="@tools:sample/full_names" />
     </LinearLayout>
@@ -148,10 +148,11 @@
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/playPauseButton"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:contentDescription="@string/action_play_pause"
+            android:layout_width="88dp"
+            android:layout_height="60dp"
             android:layout_centerVertical="true"
-            android:background="?colorAccent"
+            android:background="@drawable/expressive_play_key"
             android:padding="12dp"
             android:scaleType="fitCenter"
             tools:ignore="MissingPrefix"
@@ -166,6 +167,7 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/repeatButton"
+                android:contentDescription="@string/action_cycle_repeat"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:background="?attr/roundSelector"
@@ -176,6 +178,7 @@
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/shuffleButton"
+                android:contentDescription="@string/action_toggle_shuffle"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:background="?attr/roundSelector"

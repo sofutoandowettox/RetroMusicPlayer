@@ -70,10 +70,12 @@ class AlbumCoverStylePreferenceDialog : DialogFragment(),
             adapter = AlbumCoverStyleAdapter(requireContext())
             addOnPageChangeListener(this@AlbumCoverStylePreferenceDialog)
             pageMargin = ViewUtil.convertDpToPixel(32f, resources).toInt()
-            currentItem = PreferenceUtil.albumCoverStyle.ordinal
+            viewPagerPosition = savedInstanceState?.getInt("selected") ?: PreferenceUtil.albumCoverStyle.ordinal
+            currentItem = viewPagerPosition
         }
 
         return materialDialog(R.string.pref_title_album_cover_style)
+            .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.set) { _, _ ->
                 val coverStyle = values()[viewPagerPosition]
                 PreferenceUtil.albumCoverStyle = coverStyle
@@ -81,6 +83,11 @@ class AlbumCoverStylePreferenceDialog : DialogFragment(),
             .setView(binding.root)
             .create()
             .colorButtons()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("selected", viewPagerPosition)
     }
 
     override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
@@ -104,7 +111,7 @@ class AlbumCoverStylePreferenceDialog : DialogFragment(),
 
             Glide.with(context).load(albumCoverStyle.drawableResId).into(binding.image)
             binding.title.setText(albumCoverStyle.titleRes)
-            binding.proText.hide()
+            binding.proText.text = context.getString(R.string.style_index, position + 1, count)
             return binding.root
         }
 

@@ -63,6 +63,11 @@ class NowPlayingScreenPreferenceDialog : DialogFragment(), ViewPager.OnPageChang
     override fun onPageScrollStateChanged(state: Int) {
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("selected", viewPagerPosition)
+    }
+
     override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
     }
 
@@ -78,10 +83,11 @@ class NowPlayingScreenPreferenceDialog : DialogFragment(), ViewPager.OnPageChang
         viewPager.adapter = NowPlayingScreenAdapter(requireContext())
         viewPager.addOnPageChangeListener(this)
         viewPager.pageMargin = ViewUtil.convertDpToPixel(32f, resources).toInt()
-        viewPager.currentItem = PreferenceUtil.nowPlayingScreen.ordinal
+        viewPagerPosition = savedInstanceState?.getInt("selected") ?: PreferenceUtil.nowPlayingScreen.ordinal
+        viewPager.currentItem = viewPagerPosition
 
         return materialDialog(R.string.pref_title_now_playing_screen_appearance)
-            .setCancelable(false)
+            .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.set) { _, _ ->
                 val nowPlayingScreen = values()[viewPagerPosition]
                 PreferenceUtil.nowPlayingScreen = nowPlayingScreen
@@ -107,7 +113,7 @@ private class NowPlayingScreenAdapter(private val context: Context) : PagerAdapt
         val binding = PreferenceNowPlayingScreenItemBinding.inflate(inflater, collection, true)
         Glide.with(context).load(nowPlayingScreen.drawableResId).into(binding.image)
         binding.title.setText(nowPlayingScreen.titleRes)
-        binding.proText.hide()
+        binding.proText.text = context.getString(R.string.style_index, position + 1, count)
         return binding.root
     }
 

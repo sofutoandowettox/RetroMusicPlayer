@@ -11,36 +11,38 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/progress_container_height"
-        android:background="@color/twenty_percent_black_overlay">
+        android:layout_height="44dp"
+        android:background="?attr/colorSurfaceContainerHigh">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/songCurrentProgress"
+            android:textAppearance="@style/ExpressiveTime"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center_vertical|start"
             android:paddingStart="8dp"
             android:paddingEnd="0dp"
             android:singleLine="true"
-            android:textColor="?colorOnSecondary"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="12sp"
             tools:text="@tools:sample/date/hhmmss" />
 
-        <androidx.appcompat.widget.AppCompatSeekBar
+        <code.name.monkey.retromusic.views.PlaybackSlider
             android:id="@+id/progressSlider"
-            style="@style/MusicProgressSlider"
+            style="@style/ExpressivePlaybackTrack"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/songTotalTime"
+            android:textAppearance="@style/ExpressiveTime"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center_vertical|end"
             android:paddingRight="8dp"
             android:singleLine="true"
-            android:textColor="?colorOnSecondary"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="12sp"
             tools:ignore="RtlHardcoded,RtlSymmetry"
             tools:text="@tools:sample/date/hhmmss" />
@@ -91,6 +93,7 @@
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/title"
+                android:letterSpacing="-0.02"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clickable="true"
@@ -100,7 +103,7 @@
                 android:marqueeRepeatLimit="marquee_forever"
                 android:scrollHorizontally="true"
                 android:singleLine="true"
-                android:textAppearance="@style/TextViewHeadline6"
+                android:textAppearance="@style/TextAppearance.Material3.TitleLarge.Emphasized"
                 android:textStyle="bold"
                 tools:text="@tools:sample/lorem/random" />
 
