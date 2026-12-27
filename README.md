@@ -4,7 +4,7 @@ A community fork of [Retro Music Player](https://github.com/RetroMusicPlayer/Ret
 
 ## Download
 
-[Download Retro Music Expressive 7.0.6 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.0.6-expressive)
+[Download Retro Music Expressive 7.0.7 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.0.7-expressive)
 
 This is a debug build of the F-Droid variant. It installs alongside the original Retro Music because its package and signing key are different. Existing playlists and settings belong to each installation separately. To use the updated sound, select **Slowed + Reverb** in the effects panel and save it.
 
@@ -14,7 +14,7 @@ This is a debug build of the F-Droid variant. It installs alongside the original
 - Slowed, speed-up, and adjustable stereo reverb effects, with separate speed and pitch controls and presets inspired by Tishe.
 - Album artwork improvements and playback continuity improvements during screen rotation.
 
-The 7.0.6 build and player layouts were checked on an Android emulator. Sound quality and the latest layouts still need hands-on verification on a physical device. This fork is an independent community project and is not an official Retro Music release.
+The 7.0.6 player layouts were checked on an Android emulator. Sound quality and the latest layouts still need hands-on verification on a physical device. This fork is an independent community project and is not an official Retro Music release.
 
 The original project's documentation and credits are preserved below.
 

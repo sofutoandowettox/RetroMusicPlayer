@@ -55,7 +55,7 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
     private var _binding: FragmentPlaylistDetailNewBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var playlist: PlaylistWithSongs
+    private var playlist: PlaylistWithSongs? = null
     private lateinit var playlistSongAdapter: OrderablePlaylistSongAdapter
 
     private val _searchFlow = MutableSharedFlow<CharSequence?>()
@@ -78,21 +78,21 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
         mainActivity.setSupportActionBar(binding.toolbar)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.toolbar.title = null
-//        binding.container.transitionName = playlist.playlistEntity.playlistName
 
         setUpRecyclerView()
         setUpSearch()
         setupButtons()
-        viewModel.getPlaylist().observe(viewLifecycleOwner) { playlistWithSongs ->
-            playlist = playlistWithSongs
+        viewModel.getPlaylist().observe(viewLifecycleOwner) { loaded ->
+            playlist = loaded
+            if (loaded == null) return@observe
             Glide.with(this)
-                .load(PlaylistPreview(playlistWithSongs))
+                .load(PlaylistPreview(loaded))
                 .playlistOptions()
                 .into(binding.image)
-            binding.title.text = playlist.playlistEntity.playlistName
+            binding.title.text = loaded.playlistEntity.playlistName
             binding.subtitle.text =
-                MusicUtil.getPlaylistInfoString(requireContext(), playlist.songs.toSongs())
-            binding.collapsingAppBarLayout.title = playlist.playlistEntity.playlistName
+                MusicUtil.getPlaylistInfoString(requireContext(), loaded.songs.toSongs())
+            binding.collapsingAppBarLayout.title = loaded.playlistEntity.playlistName
         }
         viewModel.getSongs().observe(viewLifecycleOwner) {
             songs(it.toSongs())
@@ -184,7 +184,8 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
     }
 
     override fun onMenuItemSelected(item: MenuItem): Boolean {
-        return PlaylistMenuHelper.handleMenuClick(requireActivity(), playlist, item)
+        val loaded = playlist ?: return false
+        return PlaylistMenuHelper.handleMenuClick(requireActivity(), loaded, item)
     }
 
     private fun checkIsEmpty() {
@@ -209,7 +210,7 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
 
     override fun onPause() {
         binding.playlistSearchView.clearText()
-        playlistSongAdapter.saveSongs(playlist.playlistEntity)
+        playlistSongAdapter.saveSongs()
         super.onPause()
     }
 
@@ -229,6 +230,7 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
 
     override fun onDestroyView() {
         super.onDestroyView()
+        playlist = null
         _binding = null
     }
 }

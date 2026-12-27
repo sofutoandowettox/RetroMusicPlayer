@@ -20,7 +20,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import code.name.monkey.retromusic.R
-import code.name.monkey.retromusic.db.PlaylistEntity
 import code.name.monkey.retromusic.db.toSongEntity
 import code.name.monkey.retromusic.db.toSongsEntity
 import code.name.monkey.retromusic.dialogs.RemoveSongFromPlaylistDialog
@@ -44,6 +43,7 @@ class OrderablePlaylistSongAdapter(
 
     val libraryViewModel: LibraryViewModel by activity.viewModel()
 
+    private var orderChanged = false
     private var filtered = false
     private var filter: CharSequence? = null
     private var fullDataSet: MutableList<Song>
@@ -55,6 +55,7 @@ class OrderablePlaylistSongAdapter(
     }
 
     override fun swapDataSet(dataSet: List<Song>) {
+        orderChanged = false
         super.swapDataSet(dataSet)
         fullDataSet = dataSet.toMutableList()
         onFilter(filter)
@@ -128,7 +129,9 @@ class OrderablePlaylistSongAdapter(
     }
 
     override fun onMoveItem(fromPosition: Int, toPosition: Int) {
+        if (fromPosition == toPosition) return
         dataSet.add(toPosition, dataSet.removeAt(fromPosition))
+        orderChanged = true
     }
 
     override fun onGetItemDraggableRange(holder: ViewHolder, position: Int): ItemDraggableRange? {
@@ -147,10 +150,13 @@ class OrderablePlaylistSongAdapter(
         notifyDataSetChanged()
     }
 
-    fun saveSongs(playlistEntity: PlaylistEntity) {
+    fun saveSongs() {
         onFilter(null)
+        if (!orderChanged) return
+        val songs = fullDataSet.toList()
+        orderChanged = false
         activity.lifecycleScope.launch(Dispatchers.IO) {
-            libraryViewModel.insertSongs(dataSet.toSongsEntity(playlistEntity))
+            libraryViewModel.insertSongs(songs.toSongsEntity(playlistId))
         }
     }
 

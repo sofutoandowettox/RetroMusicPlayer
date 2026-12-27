@@ -21,8 +21,8 @@ android {
         }
 
         applicationId = namespace
-        versionCode = 10706
-        versionName = "7.0.6 Expressive"
+        versionCode = 10707
+        versionName = "7.0.7 Expressive"
 
         buildConfigField("String", "GOOGLE_PLAY_LICENSING_KEY", "\"${getProperty(getProperties("../public.properties"), "GOOGLE_PLAY_LICENSE_KEY")}\"")
     }
