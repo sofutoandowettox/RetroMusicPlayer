@@ -1,171 +1,51 @@
-# Retro Music Expressive
-
-A community fork of [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer), built around a Material 3 Expressive redesign and customizable playback effects for your local music library.
-
-## Download
-
-[Download Retro Music Expressive 7.0.7 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.0.7-expressive)
-
-This is a debug build of the F-Droid variant. It installs alongside the original Retro Music because its package and signing key are different. Existing playlists and settings belong to each installation separately. To use the updated sound, select **Slowed + Reverb** in the effects panel and save it.
-
-## What is new
-
-- Material 3 Expressive styling across the library, settings, dialogs, and 18 player layouts, with portrait and landscape layouts.
-- Slowed, speed-up, and adjustable stereo reverb effects, with separate speed and pitch controls and presets inspired by Tishe.
-- Album artwork improvements and playback continuity improvements during screen rotation.
-
-The 7.0.6 player layouts were checked on an Android emulator. Sound quality and the latest layouts still need hands-on verification on a physical device. This fork is an independent community project and is not an official Retro Music release.
-
-The original project's documentation and credits are preserved below.
+<div align="center">
+  <img src="app/src/main/ic_launcher-web.png" width="112" alt="Retro Music Expressive icon">
+  <h1>Retro Music Expressive</h1>
+  <p>A music player for your own library, with expressive design and room to make the sound your own.</p>
+  <p>
+    <a href="https://github.com/sofutoandowettox/RetroMusicPlayer/releases/download/v7.0.7-expressive/RetroMusic-Expressive-7.0.7-debug.apk"><strong>Download APK 7.0.7</strong></a>
+    &nbsp; · &nbsp;
+    <a href="https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.0.7-expressive">Release notes</a>
+    &nbsp; · &nbsp;
+    <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer">Original project</a>
+  </p>
+  <p><img src="https://img.shields.io/badge/Android-8E9FC5?logo=android&logoColor=white" alt="Android"> <img src="https://img.shields.io/badge/Material_3-Expressive-8E82C3" alt="Material 3 Expressive"> <img src="https://img.shields.io/badge/license-GPL--3.0-596B9E" alt="GPL-3.0"></p>
+</div>
 
 ---
 
-<p align="center">
-  <a href="https://retromusic.app">
-    <img src="app\src\main\ic_launcher-web.png" height="128">
-    <h1 align="center">Retro Music Player 🎵</h1>
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer" style="text-decoration:none" area-label="Android">
-    <img src="https://img.shields.io/badge/Platform-Android-green.svg">
-  </a>
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer/actions/workflows/android.yml" style="text-decoration:none" area-label="Build Status">
-    <img src="https://github.com/RetroMusicPlayer/RetroMusicPlayer/actions/workflows/android.yml/badge.svg">
-  </a>
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer" style="text-decoration:none" area-label="Min API: 21">
-    <img src="https://img.shields.io/badge/minSdkVersion-21-green.svg">
-  </a>
-  <a href="https://play.google.com/store/apps/details?id=code.name.monkey.retromusic" style="text-decoration:none" area-label="Play Store">
-    <img src="https://img.shields.io/badge/Download-Google_Play-green.svg">
-  </a>
-  <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer/blob/master/LICENSE.md" style="text-decoration:none" area-label="License: GPL v3">
-    <img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg">
-  </a>
-  <a href="https://twitter.com/retromusicapp" style="text-decoration:none" area-label="Twitter Follow">
-    <img src="https://img.shields.io/twitter/follow/retromusicapp?style=social">
-  </a>
-  <a href="https://crowdin.com/project/retromusicplayer" style="text-decoration:none" area-label="Crowdin">
-    <img src="https://badges.crowdin.net/retromusicplayer/localized.svg">
-  </a>
+## Your music, your space
 
-</p>
+Retro Music Expressive is a community fork of [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer). It brings a refreshed interface to your local music collection while keeping familiar library navigation and player choices.
 
-___
-# We're looking for more contributors and maintainers!
-# If you'd like to be a maintainer, please DM us on [Telegram](https://telegram.me/Daksh777) or [Twitter](https://twitter.com/0xDPJ)
-# All contributions are welcome!
-___
+<div align="center">
+  <img src="app/src/main/res/drawable-nodpi/player_preview_md3.png" width="210" alt="Material 3 Expressive player">
+  <img src="app/src/main/res/drawable-nodpi/player_preview_adaptive.png" width="210" alt="Adaptive player">
+  <img src="app/src/main/res/drawable-nodpi/player_preview_blurcard.png" width="210" alt="Blur card player">
+  <p><em>Three of the available player styles. Screens show a test library.</em></p>
+</div>
 
-## 🆕 Material You Design Music Player for Android music lovers
+## Make it yours
 
-## Download
-| Play Store | F-Droid | Obtanium |
-|:-:|:-:|:-:|
-| [<img src="assets/google-play-badge.png" height="80">](https://play.google.com/store/apps/details?id=code.name.monkey.retromusic) | [<img src="https://f-droid.org/badge/get-it-on.png" height="80">](https://f-droid.org/en/packages/code.name.monkey.retromusic/) | <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/{%22id%22:%22code.name.monkey.retromusic%22,%22url%22:%22https://github.com/RetroMusicPlayer/RetroMusicPlayer%22,%22author%22:%22RetroMusicPlayer%22,%22name%22:%22Retro Music Player%22}"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
- |
+- **Expressive design** — refreshed library, settings, dialogs, and 18 player styles, with portrait and landscape layouts.
+- **Playback effects** — Slowed, Speed Up, and stereo reverb presets, plus controls for speed, pitch, and room size.
+- **Your collection** — browse local tracks, albums, artists, and playlists with updated artwork and controls.
+- **Version 7.0.7** — fixes a crash that could occur when leaving a playlist before it finished loading.
 
-or get it from the [GitHub Releases](https://github.com/RetroMusicPlayer/RetroMusicPlayer/releases).
+## Install
 
-## ⚠ Join [@retromusiclog](https://telegram.me/retromusiclog) on Telegram for important updates.
-___
+1. Download the [7.0.7 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/download/v7.0.7-expressive/RetroMusic-Expressive-7.0.7-debug.apk) on your Android device.
+2. Open it and allow installation from your browser or file manager if Android asks.
+3. Grant access to your audio files when prompted.
 
-## 📱 Screenshots
-### App Themes
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="200"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" width="200"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg" width="200"/> |
-|:---:|:---:|:---:|
-|Clearly white| Kinda dark | Just black|
+This is a preliminary F-Droid debug build. It installs alongside the original Retro Music app, with separate settings and playlists. To apply the updated sound preset, open the effects panel, choose **Slowed + Reverb**, and save.
 
-### Player screen
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.jpg" width="200"/>| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.jpg" width="200"/>|
-|:---:|:---:|:---:|:---:|:---:|
-| Home | Songs | Albums | Artists | Settings |
+## Build from source
 
-### Synced lyrics screen (Over Cover)
-| <img src="screenshots/synced_over_light.jpg" width="200"/>| <img src="screenshots/synced_over_dark.jpg" width="200"/>| <img src="screenshots/synced_over_black.jpg" width="200"/>|
-|:---:|:---:|:---:|
-| Synced Over Cover light | Synced Over Cover dark | Synced Over Cover black |
+Open the project in Android Studio or build the F-Droid debug variant with `./gradlew :app:assembleFdroidDebug`. The APK is created under `app/build/outputs/apk/fdroid/debug/`.
 
-### Synced lyrics screen (Replace Cover)
-| <img src="screenshots/synced_replace_light.jpg" width="200"/>| <img src="screenshots/synced_replace_dark.jpg" width="200"/>| <img src="screenshots/synced_replace_black.jpg" width="200"/>|
-|:---:|:---:|:---:|
-| Synced Replace Cover light | Synced Replace Cover dark | Synced Replace Cover black |
+## Credits and license
 
-### 10+ Now playing themes
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="200"/>	|<img src="screenshots/fit.jpg" width="200"/>|   <img src="screenshots/flat.jpg" width="200"/>  	|    <img src="screenshots/color.jpg" width="200"/> 	|     <img src="screenshots/material.jpg" width="200"/>	|
-|:-----:	|:-----:	|:-----:	|:-----:	|:-----:	|
-| Normal 	| Fit 	| Flat 	| Color 	| Material 	|
+Built on [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer) by its contributors. Playback effects draw inspiration from Tishe. This is an independent community fork and is not an official Retro Music release.
 
-| <img src="screenshots/classic.jpg" width="200"/>	|<img src="screenshots/adaptive.jpg" width="200"/>|   <img src="screenshots/blur.jpg" width="200"/>  	|    <img src="screenshots/tiny.jpg" width="200"/> 	|     <img src="screenshots/peek.jpg" width="200"/>	|
-|:-----:	|:-----:	|:-----:	|:-----:	|:-----:	|
-| Classic 	| Adaptive 	| Blur 	| Tiny 	| Peek 	|
-
-___
-
-## 🧭 Navigation never been made easier
-Self-explanatory interface without overloaded menus.
-
-## 🎨 Colorful
-You can choose between three different main themes: Clearly White, Kinda
-Dark and Just Black for AMOLED displays. Select your favorite accent
-color from a color palette.
-
-## 🏠 Home
-Where you can view your recently/top played artists, albums and
-favorite songs. No other music player has this feature.
-
-## 📦 Included Features
--  Base 3 themes (Clearly White, Kinda Dark and Just Black)
--  Chromecast support
--  Choose from 10+ now playing themes
--  Driving Mode
--  Headset/Bluetooth support
--  Music duration filter
--  Android Auto support
--  Wallpaper accent picker on Android 8.1+
--  Material You support on Android 12+
--  Monet themed icon support on Android 13+
--  Folder support - Play songs by folder
--  Gapless playback
--  Volume controls
--  Carousel effect for album covers
--  Home screen widgets
--  Lock screen playback controls
--  Lyrics screen (download and sync with music)
--  Sleep timer
--  Easy drag to sort playlist & play queue
--  Tag editor
--  Create, edit and import playlists
--  Playing queue with reorder
--  User profile
--  30+ languages support (help translate the project: [Crowdin](https://crowdin.com/project/retromusicplayer)
--  Browse and play your music by songs, albums, artists, playlists and
-  genre
--  Smart Auto Playlists - Recently played, most played and history
--  Build your playlist on the go
-
-We are trying our best to bring you the best user experience. The app is regularly updated for bug fixes and new features.
-
-___
-
-
-## ❓ FAQ
-Please read the FAQ [here](https://retromusic.app/faq.html)
-
-In any case, if you find or notice any bugs please report them by creating an issue or by contacting us in the [Telegram help & feedback group](https://t.me/retromusicapp).
-If you have any feature suggestions, please create an issue with detailed information or by contacting us in the [Telegram suggestions group](https://t.me/retro_music_suggestion).
-
-## 🔗 Social links
-**Telegram:** https://t.me/retromusicapp <br>
-**Crowdin**: https://crowdin.com/project/retromusicplayer <br>
-**Pinterest:** https://pinterest.com/retromusicapp <br>
-**Twitter:** https://twitter.com/retromusicapp <br>
-
-## 🗂️ License
-
-Retro Music Player is released under the GNU General Public License v3.0
-(GPLv3), which can be found [here](LICENSE.md)
-
-
->Please note: Retro Music Player is a local music player app. It
->doesn't support music downloading or online music streaming.
+Licensed under [GPL-3.0](LICENSE.md). See the [original repository](https://github.com/RetroMusicPlayer/RetroMusicPlayer) for upstream documentation and credits.
