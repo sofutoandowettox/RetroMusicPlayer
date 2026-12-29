@@ -1,0 +1,30 @@
+<resources>
+    <string name="wrapped_title">Retro Wrapped</string>
+    <string name="wrapped_day">День</string>
+    <string name="wrapped_week">Неделя</string>
+    <string name="wrapped_month">Месяц</string>
+    <string name="wrapped_year">Год</string>
+    <string name="wrapped_prev">Назад</string>
+    <string name="wrapped_next">Вперёд</string>
+    <string name="wrapped_time">Время прослушивания</string>
+    <string name="wrapped_duration">%1$d ч %2$d мин</string>
+    <string name="wrapped_short">%1$d мин %2$d с</string>
+    <string name="wrapped_totals">Включений %1$d · Пропусков %2$d (%3$d%%)</string>
+    <string name="wrapped_calendar">Активность</string>
+    <string name="wrapped_tracks">Топ треков</string>
+    <string name="wrapped_artists">Топ исполнителей</string>
+    <string name="wrapped_albums">Топ альбомов</string>
+    <string name="wrapped_history">История прослушивания</string>
+    <string name="wrapped_skip">Пропуск</string>
+    <string name="wrapped_more">Показать ещё</string>
+    <string name="wrapped_empty">За этот период нет прослушиваний. Статистика хранится на этом устройстве с момента обновления.</string>
+    <string name="wrapped_info">Рейтинг по времени прослушивания. Пропуск — переключение во время воспроизведения. Данные хранятся на устройстве.</string>
+    <string name="wrapped_share">Поделиться карточкой</string>
+    <string name="wrapped_error">Не удалось загрузить данные или создать карточку</string>
+    <string name="wrapped_days">Дней с музыкой · %1$d</string>
+    <string name="wrapped_annual">Мой год в музыке</string>
+    <string name="wrapped_favorites">Мои фавориты</string>
+    <string name="wrapped_today">Сегодня</string>
+    <string name="wrapped_all">Все</string>
+    <string name="wrapped_skips">Пропуски</string>
+</resources>

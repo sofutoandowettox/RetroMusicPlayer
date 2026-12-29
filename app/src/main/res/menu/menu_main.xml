@@ -85,6 +85,8 @@
         app:showAsAction="never">
         <menu></menu>
     </item>
+    <item android:id="@+id/action_wrapped" android:title="@string/wrapped_title"
+        app:showAsAction="never" />
     <item
         android:orderInCategory="10"
         android:id="@+id/action_settings"

@@ -1,0 +1,30 @@
+<resources>
+    <string name="wrapped_title">Retro Wrapped</string>
+    <string name="wrapped_day">Day</string>
+    <string name="wrapped_week">Week</string>
+    <string name="wrapped_month">Month</string>
+    <string name="wrapped_year">Year</string>
+    <string name="wrapped_prev">Previous period</string>
+    <string name="wrapped_next">Next period</string>
+    <string name="wrapped_time">Listening time</string>
+    <string name="wrapped_duration">%1$d h %2$d min</string>
+    <string name="wrapped_short">%1$d min %2$d s</string>
+    <string name="wrapped_totals">%1$d plays  ·  %2$d skips (%3$d%%)</string>
+    <string name="wrapped_calendar">Activity</string>
+    <string name="wrapped_tracks">Top tracks</string>
+    <string name="wrapped_artists">Top artists</string>
+    <string name="wrapped_albums">Top albums</string>
+    <string name="wrapped_history">Listening history</string>
+    <string name="wrapped_skip">Skipped</string>
+    <string name="wrapped_more">Show more</string>
+    <string name="wrapped_empty">No plays in this period. Listening time is saved on this device starting with this update.</string>
+    <string name="wrapped_info">Ranked by listening time. Switching away from a playing track counts as a skip. Data stays on this device.</string>
+    <string name="wrapped_share">Share card</string>
+    <string name="wrapped_error">Could not load data or create the card</string>
+    <string name="wrapped_days">Active days · %1$d</string>
+    <string name="wrapped_annual">My year in music</string>
+    <string name="wrapped_favorites">My number ones</string>
+    <string name="wrapped_today">Today</string>
+    <string name="wrapped_all">All</string>
+    <string name="wrapped_skips">Skips</string>
+</resources>

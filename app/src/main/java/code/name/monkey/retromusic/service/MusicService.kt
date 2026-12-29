@@ -123,6 +123,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.java.KoinJavaComponent.get
+import code.name.monkey.retromusic.wrapped.ListeningLog
 import java.util.Objects
 import java.util.Random
 
@@ -264,6 +265,7 @@ class MusicService : MediaBrowserServiceCompat(),
 
     @JvmField
     var shuffleMode = 0
+    private val listening = get<ListeningLog>(ListeningLog::class.java)
     private val songPlayCountHelper = SongPlayCountHelper()
 
     private val bluetoothReceiver: BroadcastReceiver = object : BroadcastReceiver() {
@@ -364,6 +366,7 @@ class MusicService : MediaBrowserServiceCompat(),
     }
 
     override fun onDestroy() {
+        listening.finish()
         LocalBroadcastManager.getInstance(this).unregisterReceiver(widgetIntentReceiver)
         LocalBroadcastManager.getInstance(this).unregisterReceiver(updateFavoriteReceiver)
         unregisterReceiver(lockScreenReceiver)
@@ -440,6 +443,7 @@ class MusicService : MediaBrowserServiceCompat(),
     }
 
     fun clearQueue() {
+        listening.finish()
         playingQueue.clear()
         originalPlayingQueue.clear()
         setPosition(-1)
@@ -731,6 +735,7 @@ class MusicService : MediaBrowserServiceCompat(),
     }
 
     override fun onTrackEnded() {
+        listening.finish()
         acquireWakeLock()
         // if there is a timer finished, don't continue
         if (pendingQuit
@@ -756,6 +761,7 @@ class MusicService : MediaBrowserServiceCompat(),
     }
 
     override fun onTrackWentToNext() {
+        listening.finish()
         if (pendingQuit || repeatMode == REPEAT_MODE_NONE && isLastTrack) {
             playbackManager.setNextDataSource(null)
             pause(false)
@@ -864,6 +870,7 @@ class MusicService : MediaBrowserServiceCompat(),
     }
 
     fun playSongAt(position: Int) {
+        listening.finish(skipped = true)
         // Every chromecast method needs to run on main thread or you are greeted with IllegalStateException
         // So it will use Main dispatcher
         // And by using Default dispatcher for local playback we are reduce the burden of main thread
@@ -908,6 +915,7 @@ class MusicService : MediaBrowserServiceCompat(),
     }
 
     fun quit() {
+        listening.finish()
         isQuitting = true
         pause(true)
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -1158,6 +1166,7 @@ class MusicService : MediaBrowserServiceCompat(),
             PLAY_STATE_CHANGED -> {
                 updateMediaSessionPlaybackState()
                 val isPlaying = isPlaying
+                listening.state(currentSong, isPlaying && !isQuitting)
                 if (!isPlaying && songProgressMillis > 0) {
                     savePositionInTrack()
                 }
@@ -1174,6 +1183,7 @@ class MusicService : MediaBrowserServiceCompat(),
             }
 
             META_CHANGED -> {
+                listening.state(currentSong, isPlaying && !isQuitting)
                 // We must call updateMediaSessionPlaybackState after the load of album art is completed
                 // if we are loading it or it won't be updated in the notification
                 updateMediaSessionMetaData {

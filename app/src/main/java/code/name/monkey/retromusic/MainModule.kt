@@ -83,6 +83,7 @@ private val mainModule = module {
     }
 }
 private val dataModule = module {
+    single { code.name.monkey.retromusic.wrapped.ListeningLog(androidContext()) }
     single {
         RealRepository(
             get(),
@@ -147,6 +148,7 @@ private val dataModule = module {
 }
 
 private val viewModules = module {
+    viewModel { code.name.monkey.retromusic.wrapped.WrappedViewModel(get()) }
 
     viewModel {
         LibraryViewModel(get())

@@ -1,0 +1,6 @@
+<resources>
+    <string name="fork_name">Retro Music Expressive</string>
+    <string name="fork_info">Independent fork of the original Retro Music Player</string>
+    <string name="fork_author">Fork maintained by</string>
+    <string name="fork_original">Original project</string>
+</resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources>
     <string name="about_album_label">Об альбоме %s</string>
-    <string name="about_settings_summary">Команда и ссылки на соцсети</string>
+    <string name="about_settings_summary">Форк, авторы и лицензии</string>
     <string name="accent_color">Цвет акцента</string>
     <string name="accent_color_desc">Цвет акцента. По умолчанию фиолетовый</string>
     <string name="action_about">О программе</string>
