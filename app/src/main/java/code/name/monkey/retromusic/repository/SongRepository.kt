@@ -159,7 +159,8 @@ class RealSongRepository(private val context: Context) : SongRepository {
             artistId,
             artistName ?: "",
             composer ?: "",
-            albumArtist ?: ""
+            albumArtist ?: "",
+            cursor.getColumnIndex(AudioColumns.DATE_ADDED).let { if (it >= 0) cursor.getLong(it) else 0L }
         )
     }
 

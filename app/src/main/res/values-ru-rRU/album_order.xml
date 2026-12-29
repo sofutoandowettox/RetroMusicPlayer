@@ -1,0 +1,16 @@
+<resources>
+    <string name="arrange_albums">Изменить порядок</string>
+    <string name="arrange_hint">Зажмите альбом и перетащите его</string>
+    <string name="manual_order">Свой порядок</string>
+    <string name="title_up">Название · А–Я</string>
+    <string name="title_down">Название · Я–А</string>
+    <string name="added_new">Добавлены · сначала новые</string>
+    <string name="added_old">Добавлены · сначала старые</string>
+    <string name="modified_new">Изменены · сначала новые</string>
+    <string name="modified_old">Изменены · сначала старые</string>
+    <string name="count_high">Больше треков</string>
+    <string name="count_low">Меньше треков</string>
+    <string name="length_high">Сначала длинные</string>
+    <string name="length_low">Сначала короткие</string>
+    <string name="library_order">Как в медиатеке</string>
+</resources>

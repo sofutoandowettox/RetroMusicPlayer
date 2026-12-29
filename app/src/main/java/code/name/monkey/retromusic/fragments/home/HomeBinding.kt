@@ -18,5 +18,6 @@ class HomeBinding(
     val history = homeBinding.homeContent.absPlaylists.history
     val recyclerView = homeBinding.homeContent.recyclerView
     val titleWelcome = homeBinding.imageLayout.titleWelcome
+    val recent = homeBinding.homeContent.recent
     val suggestions = homeBinding.homeContent.suggestions
 }

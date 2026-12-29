@@ -333,14 +333,23 @@ abstract class AbsSlidingMusicPanelActivity : AbsMusicServiceActivity(),
 
     private fun setMiniPlayerAlphaProgress(progress: Float) {
         if (progress < 0) return
-        val alpha = 1 - progress
-        miniPlayerFragment?.view?.alpha = 1 - (progress / 0.2F)
-        miniPlayerFragment?.view?.isGone = alpha == 0f
-        if (!isLandscape) {
-            binding.navigationView.translationY = progress * 500
-            binding.navigationView.alpha = alpha
+        val fraction = progress.coerceIn(0f, 1f)
+        val reveal = ((fraction - 0.06f) / 0.46f).coerceIn(0f, 1f)
+        miniPlayerFragment?.view?.apply {
+            alpha = (1f - fraction * 3.5f).coerceAtLeast(0f)
+            isGone = fraction == 1f
         }
-        binding.playerFragmentContainer.alpha = (progress - 0.2F) / 0.2F
+        if (!isLandscape) {
+            binding.navigationView.apply {
+                translationY = fraction * height
+                alpha = 1f - fraction
+            }
+        }
+        binding.playerFragmentContainer.apply {
+            alpha = reveal * reveal * (3f - 2f * reveal)
+            scaleX = 0.94f + 0.06f * fraction
+            scaleY = scaleX
+        }
     }
 
     private fun animateNavigationBarColor(color: Int) {
@@ -483,6 +492,14 @@ abstract class AbsSlidingMusicPanelActivity : AbsMusicServiceActivity(),
     private fun updateColor() {
         libraryViewModel.paletteColor.observe(this) { color ->
             this.paletteColor = color
+            miniPlayerFragment?.view?.let { mini ->
+                val base = com.google.android.material.color.MaterialColors.getColor(
+                    mini, com.google.android.material.R.attr.colorSecondaryContainer
+                )
+                mini.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    androidx.core.graphics.ColorUtils.blendARGB(base, color, 0.18f)
+                )
+            }
             onPaletteColorChanged()
         }
     }

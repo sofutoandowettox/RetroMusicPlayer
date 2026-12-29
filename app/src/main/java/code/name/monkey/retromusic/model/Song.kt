@@ -31,7 +31,8 @@ open class Song(
     open val artistId: Long,
     open val artistName: String,
     open val composer: String?,
-    open val albumArtist: String?
+    open val albumArtist: String?,
+    val dateAdded: Long = 0L // Optional MediaStore metadata, not part of queue identity.
 ) : Parcelable {
 
 

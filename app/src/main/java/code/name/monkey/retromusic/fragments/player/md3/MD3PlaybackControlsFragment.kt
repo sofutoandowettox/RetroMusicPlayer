@@ -124,7 +124,9 @@ class MD3PlaybackControlsFragment :
                 MaterialValueHelper.getPrimaryDisabledTextColor(requireContext(), false)
         }
 
-        val colorFinal = accentColor().ripAlpha()
+        val base = accentColor().ripAlpha()
+        val candidate = androidx.core.graphics.ColorUtils.blendARGB(base, color.backgroundColor, 0.38f)
+        val colorFinal = if (androidx.core.graphics.ColorUtils.calculateContrast(candidate, colorBg) >= 3.0) candidate else base
 
         TintHelper.setTintAuto(
             binding.playPauseButton,

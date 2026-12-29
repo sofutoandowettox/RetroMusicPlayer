@@ -33,6 +33,10 @@
             android:id="@+id/suggestions"
             layout="@layout/item_suggestions" />
 
+        <include
+            android:id="@+id/recent"
+            layout="@layout/item_suggestions" />
+
         <code.name.monkey.retromusic.views.insets.InsetsRecyclerView
             android:id="@+id/recyclerView"
             android:layout_width="match_parent"

@@ -15,6 +15,20 @@
 package code.name.monkey.retromusic.fragments.other
 
 import android.graphics.Color
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
+import code.name.monkey.retromusic.fragments.albums.AlbumOrder
+import code.name.monkey.retromusic.fragments.albums.enableTrackDrag
+import code.name.monkey.retromusic.glide.AlbumArtwork
+import code.name.monkey.retromusic.glide.RetroGlideExtension
+import code.name.monkey.retromusic.glide.RetroGlideExtension.albumCoverOptions
+import code.name.monkey.retromusic.extensions.coverMotion
+import code.name.monkey.retromusic.extensions.revealDetails
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -36,6 +50,8 @@ import code.name.monkey.retromusic.adapter.song.SongAdapter
 import code.name.monkey.retromusic.databinding.FragmentPlaylistDetailBinding
 import code.name.monkey.retromusic.db.toSong
 import code.name.monkey.retromusic.fragments.base.AbsMainActivityFragment
+import code.name.monkey.retromusic.fragments.ReloadType
+import code.name.monkey.retromusic.util.MusicUtil
 import code.name.monkey.retromusic.interfaces.IAlbumClickListener
 import code.name.monkey.retromusic.interfaces.IArtistClickListener
 import code.name.monkey.retromusic.model.Album
@@ -51,11 +67,40 @@ class DetailListFragment : AbsMainActivityFragment(R.layout.fragment_playlist_de
     private val args by navArgs<DetailListFragmentArgs>()
     private var _binding: FragmentPlaylistDetailBinding? = null
     private val binding get() = _binding!!
+    private val folderPath get() = requireNotNull(requireArguments().getString("folderPath"))
+    private val chooseCover = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) changeFolderCover(uri)
+    }
+
+    private fun changeFolderCover(uri: Uri?) {
+        val path = folderPath
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { AlbumArtwork.replace(path, uri) } }
+            if (_binding == null) return@launch
+            if (result.isFailure) {
+                Toast.makeText(requireContext(), R.string.cover_failed, Toast.LENGTH_SHORT).show()
+            } else {
+                requireActivity().invalidateOptionsMenu()
+                showFolderCover()
+            }
+        }
+    }
+
+    private fun showFolderCover() {
+        val first = libraryViewModel.getSongs().value?.firstOrNull {
+            it.data.substringBeforeLast('/', "") == folderPath
+        } ?: return
+        val source = AlbumArtwork.get(folderPath) ?: RetroGlideExtension.getSongModel(first)
+        com.bumptech.glide.Glide.with(binding.folderCover).load(source)
+            .albumCoverOptions(first).into(binding.folderCover)
+    }
+
     private var showClearHistoryOption = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         when (args.type) {
+            FOLDER_ALBUM -> sharedElementEnterTransition = coverMotion()
             TOP_ARTISTS,
             RECENT_ARTISTS,
             TOP_ALBUMS,
@@ -89,12 +134,52 @@ class DetailListFragment : AbsMainActivityFragment(R.layout.fragment_playlist_de
                 loadHistory()
                 showClearHistoryOption = true // Reference to onCreateOptionsMenu
             }
+            FOLDER_ALBUM -> loadFolder(folderPath)
             LAST_ADDED_PLAYLIST -> lastAddedSongs()
             TOP_PLAYED_PLAYLIST -> topPlayed()
         }
 
         binding.appBarLayout.statusBarForeground =
             MaterialShapeDrawable.createWithElevationOverlay(requireContext())
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshFolder()
+    }
+
+    override fun onMediaStoreChanged() {
+        refreshFolder()
+    }
+
+    private fun refreshFolder() {
+        if (args.type == FOLDER_ALBUM) {
+            libraryViewModel.forceReload(ReloadType.Songs)
+        }
+    }
+
+    private fun loadFolder(path: String) {
+        binding.toolbar.setTitle(R.string.albums)
+        binding.folderHeader.isVisible = true
+        binding.folderCover.transitionName = arguments?.getString("coverKey")
+        binding.folderCover.setOnClickListener { chooseCover.launch("image/*") }
+        binding.folderName.text = path.substringAfterLast('/')
+        revealDetails(binding.folderName, binding.folderInfo, binding.recyclerView)
+        val tracks = ShuffleButtonSongAdapter(requireActivity(), mutableListOf(), R.layout.item_list)
+        binding.recyclerView.adapter = tracks
+        binding.recyclerView.enableTrackDrag(tracks, path, offset = 1) {
+            activity?.invalidateOptionsMenu()
+        }
+        binding.recyclerView.layoutManager = linearLayoutManager()
+        libraryViewModel.getSongs().observe(viewLifecycleOwner) { library ->
+            val songs = library.filter { it.data.substringBeforeLast('/', "") == path }
+            tracks.swapDataSet(AlbumOrder.read(path, AlbumOrder.MANUAL).tracks(songs, path))
+            binding.recyclerView.isVisible = songs.isNotEmpty()
+            binding.empty.isVisible = songs.isEmpty()
+            showFolderCover()
+            binding.folderInfo.text = MusicUtil.getSongCountString(requireContext(), songs.size) +
+                "  ·  " + MusicUtil.getReadableDurationString(MusicUtil.getTotalDuration(songs))
+        }
     }
 
     private fun lastAddedSongs() {
@@ -246,6 +331,15 @@ class DetailListFragment : AbsMainActivityFragment(R.layout.fragment_playlist_de
     }
 
     override fun onCreateMenu(menu: Menu, inflater: MenuInflater) {
+        if (args.type == FOLDER_ALBUM) {
+            menu.add(Menu.NONE, R.id.action_choose_cover, 0, R.string.choose_album_cover)
+            if (AlbumArtwork.get(folderPath) != null) {
+                menu.add(Menu.NONE, R.id.action_reset_cover, 1, R.string.reset_album_cover)
+            }
+            val sort = menu.addSubMenu(Menu.NONE, R.id.action_sort_order, 2, R.string.action_sort_order)
+            AlbumOrder.read(folderPath, AlbumOrder.MANUAL).populate(sort, tracks = true)
+            return
+        }
         inflater.inflate(R.menu.menu_clear_history, menu)
         if (showClearHistoryOption) {
             menu.findItem(R.id.action_clear_history).isVisible = true // Show Clear History option
@@ -253,6 +347,18 @@ class DetailListFragment : AbsMainActivityFragment(R.layout.fragment_playlist_de
     }
 
     override fun onMenuItemSelected(item: MenuItem): Boolean {
+        if (args.type == FOLDER_ALBUM) {
+            when (item.itemId) {
+                R.id.action_choose_cover -> { chooseCover.launch("image/*"); return true }
+                R.id.action_reset_cover -> { changeFolderCover(null); return true }
+            }
+            AlbumOrder.selected(item)?.let {
+                AlbumOrder.save(folderPath, it)
+                item.isChecked = true
+                refreshFolder()
+                return true
+            }
+        }
         when (item.itemId) {
             android.R.id.home -> findNavController().navigateUp()
             R.id.action_clear_history -> {

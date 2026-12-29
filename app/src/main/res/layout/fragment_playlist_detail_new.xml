@@ -27,6 +27,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingTop="?actionBarSize"
+                android:background="@drawable/playlist_panel"
                 android:paddingBottom="16dp"
                 android:paddingHorizontal="16dp">
 
@@ -59,6 +60,7 @@
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/image"
+                    android:scaleType="centerCrop"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     app:layout_constraintDimensionRatio="1:1"
@@ -75,7 +77,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge.Emphasized"
+                    android:maxLines="3"
+                    android:ellipsize="end"
+                    android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium.Emphasized"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_weight="0.6"
                     app:layout_constraintStart_toEndOf="@+id/image"
@@ -84,15 +88,19 @@
 
                 <TextView
                     android:id="@+id/subtitle"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    app:layout_constraintEnd_toEndOf="parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="6dp"
                     app:layout_constraintStart_toStartOf="@+id/title"
                     app:layout_constraintTop_toBottomOf="@+id/title"
                     tools:text="Playlist" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/play_button"
+                    android:text="@string/action_play"
+                    android:textSize="14sp"
                     android:contentDescription="@string/action_play_all"
                     android:layout_marginEnd="4dp"
                     app:iconGravity="textStart"
@@ -100,7 +108,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:padding="16dp"
+                    android:paddingHorizontal="6dp"
                     app:icon="@drawable/ic_play_arrow"
                     app:layout_constraintEnd_toStartOf="@+id/shuffle_button"
                     app:layout_constraintStart_toStartOf="@+id/subtitle"
@@ -114,7 +122,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
                     app:iconGravity="textStart"
-                    android:padding="16dp"
+                    android:paddingHorizontal="6dp"
                     app:icon="@drawable/ic_shuffle"
                     app:layout_constraintBottom_toBottomOf="@+id/play_button"
                     app:layout_constraintDimensionRatio="1:1"

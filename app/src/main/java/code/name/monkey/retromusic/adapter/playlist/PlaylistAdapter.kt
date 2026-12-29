@@ -98,6 +98,7 @@ class PlaylistAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val playlist = dataSet[position]
+        holder.image?.transitionName = "playlist-${playlist.playlistEntity.playListId}"
         holder.itemView.isActivated = isChecked(playlist)
         holder.title?.text = getPlaylistTitle(playlist.playlistEntity)
         holder.text?.text = getPlaylistText(playlist)
@@ -170,8 +171,7 @@ class PlaylistAdapter(
             if (isInQuickSelectMode) {
                 toggleChecked(layoutPosition)
             } else {
-                itemView.transitionName = "playlist"
-                listener.onPlaylistClick(dataSet[layoutPosition], itemView)
+                listener.onPlaylistClick(dataSet[layoutPosition], image ?: itemView)
             }
         }
 

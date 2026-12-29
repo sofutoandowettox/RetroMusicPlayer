@@ -22,6 +22,40 @@
             app:layout_scrollFlags="scroll|enterAlways"
             app:navigationIcon="@drawable/ic_arrow_back"
             app:titleTextAppearance="@style/ToolbarTextAppearanceNormal" />
+        <LinearLayout
+            android:id="@+id/folderHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/expressive_hero"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            android:visibility="gone"
+            app:layout_scrollFlags="scroll|enterAlways">
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/folderCover"
+                android:layout_width="104dp"
+                android:layout_height="104dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@string/choose_album_cover"
+                app:shapeAppearanceOverlay="?shapeAppearanceCornerExtraLarge" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="14dp"
+                android:orientation="vertical">
+                <TextView android:id="@+id/folderName" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized" />
+                <TextView android:id="@+id/folderInfo" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+            </LinearLayout>
+        </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <code.name.monkey.retromusic.views.insets.InsetsRecyclerView

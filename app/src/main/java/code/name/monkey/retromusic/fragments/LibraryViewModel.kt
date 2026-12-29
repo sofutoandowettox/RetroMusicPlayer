@@ -36,6 +36,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import code.name.monkey.retromusic.fragments.albums.AlbumOrder
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
@@ -74,12 +76,13 @@ class LibraryViewModel(
             launch { repository.homeSections().let { if (isActive) home.postValue(it) } }
             launch { repository.suggestions().let { if (isActive) suggestions.postValue(it) } }
             launch { repository.fetchGenres().let { if (isActive) genres.postValue(it) } }
-            launch {
-                repository.fetchPlaylistWithSongs().let { if (isActive) playlists.postValue(it) }
+            val playlistSnapshot = async {
+                repository.fetchPlaylistWithSongs().also { if (isActive) playlists.postValue(it) }
             }
 
             val songSnapshot = repository.allSongs()
             if (!isActive) return@launch
+            if (AlbumOrder.needsSeed) AlbumOrder.seedFromPlaylists(songSnapshot, playlistSnapshot.await())
             songs.postValue(songSnapshot)
 
             val albumSnapshot = repository.albumsForSongs(songSnapshot)
@@ -102,6 +105,8 @@ class LibraryViewModel(
     fun getGenre(): LiveData<List<Genre>> = genres
 
     fun getHome(): LiveData<List<Home>> = home
+
+    fun recentPlays(): LiveData<List<Song>> = repository.observableHistorySongs()
 
     fun getSuggestions(): LiveData<List<Song>> = suggestions
 

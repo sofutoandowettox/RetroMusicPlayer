@@ -1,6 +1,5 @@
 package code.name.monkey.retromusic.fragments.artists
 
-import android.graphics.Color
 import android.os.Bundle
 import android.text.Spanned
 import android.view.Menu
@@ -42,7 +41,10 @@ import code.name.monkey.retromusic.repository.RealRepository
 import code.name.monkey.retromusic.util.*
 import com.bumptech.glide.Glide
 import com.google.android.material.shape.MaterialShapeDrawable
-import com.google.android.material.transition.MaterialContainerTransform
+import code.name.monkey.retromusic.extensions.coverMotion
+import code.name.monkey.retromusic.extensions.coverBackdrop
+import code.name.monkey.retromusic.extensions.followCover
+import code.name.monkey.retromusic.extensions.revealDetails
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -71,11 +73,7 @@ abstract class AbsArtistDetailsFragment : AbsMainActivityFragment(R.layout.fragm
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sharedElementEnterTransition = MaterialContainerTransform().apply {
-            drawingViewId = R.id.fragment_container
-            scrimColor = Color.TRANSPARENT
-            setAllContainerColors(surfaceColor())
-        }
+        sharedElementEnterTransition = coverMotion()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -84,6 +82,8 @@ abstract class AbsArtistDetailsFragment : AbsMainActivityFragment(R.layout.fragm
         mainActivity.addMusicServiceEventListener(detailsViewModel)
         mainActivity.setSupportActionBar(binding.toolbar)
         binding.toolbar.title = null
+        revealDetails(binding.artistTitle, binding.text, binding.fragmentArtistContent.root)
+        view.followCover(binding.artistCoverContainer)
         binding.artistCoverContainer.transitionName = (artistId ?: artistName).toString()
         postponeEnterTransition()
         detailsViewModel.getArtist().observe(viewLifecycleOwner) {
@@ -212,6 +212,7 @@ abstract class AbsArtistDetailsFragment : AbsMainActivityFragment(R.layout.fragm
     }
 
     private fun setColors(color: Int) {
+        _binding?.root?.coverBackdrop(color)
         if (_binding != null) {
             binding.fragmentArtistContent.playAction.applyColor(color)
         }

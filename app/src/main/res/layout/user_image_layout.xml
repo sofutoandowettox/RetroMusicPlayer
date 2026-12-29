@@ -49,11 +49,38 @@
             android:text="@string/for_you"
             android:textAppearance="@style/TextAppearance.Material3.HeadlineLarge.Emphasized"
             android:textColor="?attr/colorOnPrimaryContainer" />
+        <TextView
+            android:id="@+id/libraryCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+            android:textColor="?attr/colorOnPrimaryContainer"
+            android:visibility="gone" />
     </LinearLayout>
 
-    <ImageView
+    <FrameLayout
+        android:id="@+id/playLibrary"
         android:layout_width="108dp"
         android:layout_height="104dp"
-        android:importantForAccessibility="no"
-        app:srcCompat="@drawable/expressive_record" />
+        android:contentDescription="@string/action_play_all"
+        android:foreground="?attr/selectableItemBackgroundBorderless">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/expressive_record" />
+        <ImageView
+            android:id="@+id/recordPlay"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center"
+            android:translationX="8dp"
+            android:background="@drawable/expressive_play_key"
+            android:backgroundTint="?attr/colorTertiaryContainer"
+            android:importantForAccessibility="no"
+            android:padding="5dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_play_arrow"
+            app:tint="?attr/colorOnTertiaryContainer" />
+    </FrameLayout>
 </LinearLayout>

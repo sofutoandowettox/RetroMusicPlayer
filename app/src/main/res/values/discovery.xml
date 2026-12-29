@@ -1,0 +1,8 @@
+<resources>
+    <string name="home_for_you">Listen next</string>
+    <string name="home_refresh">Refresh suggestions</string>
+    <string name="home_recent">Recently played</string>
+    <string name="group_by_folder">Group by folder</string>
+    <string name="folder_modified">Last modified</string>
+    <item type="id" name="group_by_folder"/>
+</resources>

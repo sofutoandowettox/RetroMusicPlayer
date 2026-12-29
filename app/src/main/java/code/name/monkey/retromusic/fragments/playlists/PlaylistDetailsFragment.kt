@@ -1,6 +1,5 @@
 package code.name.monkey.retromusic.fragments.playlists
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -21,7 +20,6 @@ import code.name.monkey.retromusic.db.PlaylistWithSongs
 import code.name.monkey.retromusic.db.toSongs
 import code.name.monkey.retromusic.extensions.accentColor
 import code.name.monkey.retromusic.extensions.elevatedAccentColor
-import code.name.monkey.retromusic.extensions.surfaceColor
 import code.name.monkey.retromusic.fragments.base.AbsMainActivityFragment
 import code.name.monkey.retromusic.fragments.search.clearText
 import code.name.monkey.retromusic.glide.RetroGlideExtension.playlistOptions
@@ -34,9 +32,8 @@ import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.ThemedFastScroller
 import com.bumptech.glide.Glide
 import com.google.android.material.shape.MaterialShapeDrawable
-import com.google.android.material.transition.MaterialArcMotion
-import com.google.android.material.transition.MaterialContainerTransform
-import com.google.android.material.transition.MaterialSharedAxis
+import code.name.monkey.retromusic.extensions.coverMotion
+import code.name.monkey.retromusic.extensions.revealDetails
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.RecyclerViewDragDropManager
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -62,23 +59,18 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sharedElementEnterTransition = MaterialContainerTransform(requireContext(), true).apply {
-            drawingViewId = R.id.fragment_container
-            scrimColor = Color.TRANSPARENT
-            setAllContainerColors(surfaceColor())
-            setPathMotion(MaterialArcMotion())
-        }
+        sharedElementEnterTransition = coverMotion()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentPlaylistDetailNewBinding.bind(view)
-        enterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true).addTarget(view)
-        returnTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
         mainActivity.setSupportActionBar(binding.toolbar)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.toolbar.title = null
 
+        binding.image.transitionName = "playlist-${arguments.extraPlaylistId}"
+        revealDetails(binding.title, binding.subtitle, binding.recyclerView)
         setUpRecyclerView()
         setUpSearch()
         setupButtons()
@@ -130,20 +122,20 @@ class PlaylistDetailsFragment : AbsMainActivityFragment(R.layout.fragment_playli
             binding.playlistSearchView.visibility = View.VISIBLE
         }
         binding.playlistSearchView.addTextChangedListener { text ->
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 _searchFlow.emit(text)
                 binding.clearSearch.visibility =
                     if (text.isNullOrBlank()) View.GONE else View.VISIBLE
             }
         }
         binding.clearSearch.setOnClickListener {
-            lifecycleScope.launch {
+            viewLifecycleOwner.lifecycleScope.launch {
                 _searchFlow.emit(null)
                 binding.playlistSearchView.clearText()
                 binding.clearSearch.visibility = View.GONE
             }
         }
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             _searchFlow.debounce(300).collect { text ->
                 playlistSongAdapter.onFilter(text)
             }

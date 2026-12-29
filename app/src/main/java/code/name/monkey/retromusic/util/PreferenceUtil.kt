@@ -269,6 +269,10 @@ object PreferenceUtil {
             putString(SONG_SORT_ORDER, value)
         }
 
+    var albumsByFolder: Boolean
+        get() = sharedPreferences.getBoolean("albums_by_folder", true)
+        set(value) = sharedPreferences.edit { putBoolean("albums_by_folder", value) }
+
     var albumSortOrder
         get() = sharedPreferences.getStringOrDefault(
             ALBUM_SORT_ORDER,

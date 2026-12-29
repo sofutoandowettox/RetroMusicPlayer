@@ -16,11 +16,12 @@ package code.name.monkey.retromusic.model
 
 data class Album(
     val id: Long,
-    val songs: List<Song>
+    val songs: List<Song>,
+    val folderPath: String? = null
 ) {
 
     val title: String
-        get() = safeGetFirstSong().albumName
+        get() = folderPath?.substringAfterLast('/') ?: safeGetFirstSong().albumName
 
     val artistId: Long
         get() = safeGetFirstSong().artistId

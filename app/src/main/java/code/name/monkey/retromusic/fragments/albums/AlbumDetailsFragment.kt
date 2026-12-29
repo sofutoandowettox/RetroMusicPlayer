@@ -16,7 +16,6 @@ package code.name.monkey.retromusic.fragments.albums
 
 import android.app.ActivityOptions
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.view.*
 import androidx.appcompat.app.AppCompatActivity
@@ -68,8 +67,10 @@ import code.name.monkey.retromusic.repository.RealRepository
 import code.name.monkey.retromusic.util.*
 import com.bumptech.glide.Glide
 import com.google.android.material.shape.MaterialShapeDrawable
-import com.google.android.material.transition.MaterialArcMotion
-import com.google.android.material.transition.MaterialContainerTransform
+import code.name.monkey.retromusic.extensions.coverMotion
+import code.name.monkey.retromusic.extensions.coverBackdrop
+import code.name.monkey.retromusic.extensions.followCover
+import code.name.monkey.retromusic.extensions.revealDetails
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -117,12 +118,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sharedElementEnterTransition = MaterialContainerTransform().apply {
-            drawingViewId = R.id.fragment_container
-            scrimColor = Color.TRANSPARENT
-            setAllContainerColors(surfaceColor())
-            setPathMotion(MaterialArcMotion())
-        }
+        sharedElementEnterTransition = coverMotion()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -132,6 +128,8 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
         mainActivity.setSupportActionBar(binding.toolbar)
 
         binding.toolbar.title = " "
+        revealDetails(binding.albumTitle, binding.albumText, binding.fragmentAlbumContent.root)
+        view.followCover(binding.albumCoverContainer)
         binding.albumCoverContainer.transitionName = arguments.extraAlbumId.toString()
         postponeEnterTransition()
         detailsViewModel.getAlbum().observe(viewLifecycleOwner) { album ->
@@ -199,13 +197,17 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
         simpleSongAdapter = SimpleSongAdapter(
             requireActivity() as AppCompatActivity,
             ArrayList(),
-            R.layout.item_song
+            R.layout.item_list
         )
         binding.fragmentAlbumContent.recyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             itemAnimator = DefaultItemAnimator()
             isNestedScrollingEnabled = false
             adapter = simpleSongAdapter
+            enableTrackDrag(simpleSongAdapter, "tag:${arguments.extraAlbumId}") {
+                album = album.copy(songs = simpleSongAdapter.dataSet.toList())
+                activity?.invalidateOptionsMenu()
+            }
         }
     }
 
@@ -214,7 +216,8 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
             findNavController().navigateUp()
             return
         }
-        this.album = album
+        val key = "tag:${album.id}"
+        this.album = album.copy(songs = AlbumOrder.read(key, AlbumOrder.MANUAL).tracks(album.songs, key))
 
         binding.albumTitle.text = album.title
         val songText = resources.getQuantityString(
@@ -238,7 +241,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
             )
         }
         loadAlbumCover(album)
-        simpleSongAdapter.swapDataSet(album.songs)
+        simpleSongAdapter.swapDataSet(this.album.songs)
         if (albumArtistExists) {
             detailsViewModel.getAlbumArtist(album.albumArtist.toString())
                 .observe(viewLifecycleOwner) {
@@ -341,6 +344,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
     }
 
     private fun setColors(color: Int) {
+        _binding?.root?.coverBackdrop(color)
         _binding?.fragmentAlbumContent?.apply {
             playAction.applyColor(color)
         }
@@ -361,7 +365,12 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
         inflater.inflate(R.menu.menu_album_detail, menu)
         menu.findItem(R.id.action_reset_cover).isVisible = AlbumArtwork.get(arguments.extraAlbumId) != null
         val sortOrder = menu.findItem(R.id.action_sort_order)
-        setUpSortOrderMenu(sortOrder.subMenu!!)
+        val manual = AlbumOrder.read("tag:${arguments.extraAlbumId}", AlbumOrder.MANUAL) == AlbumOrder.MANUAL
+        if (!manual) setUpSortOrderMenu(sortOrder.subMenu!!)
+        sortOrder.subMenu!!.add(0, R.string.manual_order, 0, R.string.manual_order).apply {
+            isCheckable = true
+            isChecked = manual
+        }
         ToolbarContentTintHelper.handleOnCreateOptionsMenu(
             requireContext(),
             binding.toolbar,
@@ -376,6 +385,14 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
 
     private fun handleSortOrderMenuItem(item: MenuItem): Boolean {
         var sortOrder: String? = null
+        if (item.itemId == R.string.manual_order && ::album.isInitialized) {
+            val key = "tag:${album.id}"
+            AlbumOrder.save(key, AlbumOrder.MANUAL)
+            album = album.copy(songs = AlbumOrder.MANUAL.tracks(album.songs, key))
+            simpleSongAdapter.swapDataSet(album.songs)
+            requireActivity().invalidateOptionsMenu()
+            return true
+        }
         val songs = simpleSongAdapter.dataSet
         when (item.itemId) {
             android.R.id.home -> findNavController().navigateUp()
@@ -435,6 +452,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
         if (sortOrder != null) {
             item.isChecked = true
             setSaveSortOrder(sortOrder)
+            requireActivity().invalidateOptionsMenu()
         }
         return true
     }
@@ -452,6 +470,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
     }
 
     private fun setSaveSortOrder(sortOrder: String) {
+        AlbumOrder.save("tag:${album.id}", AlbumOrder.LIBRARY)
         PreferenceUtil.albumDetailSongSortOrder = sortOrder
         val songs = when (sortOrder) {
             SONG_TRACK_LIST -> album.songs.sortedWith { o1, o2 ->
@@ -479,7 +498,7 @@ class AlbumDetailsFragment : AbsMainActivityFragment(R.layout.fragment_album_det
             else -> throw IllegalArgumentException("invalid $sortOrder")
         }
         album = album.copy(songs = songs)
-        simpleSongAdapter.swapDataSet(album.songs)
+        simpleSongAdapter.swapDataSet(this.album.songs)
     }
 
     override fun onDestroyView() {

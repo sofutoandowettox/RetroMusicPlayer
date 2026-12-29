@@ -30,6 +30,7 @@ import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
 
 class MD3PlayerFragment : AbsPlayerFragment(R.layout.fragment_md3_player) {
 
+    private var surfaceAnimator: android.animation.ValueAnimator? = null
     private var lastColor: Int = 0
     override val paletteColor: Int
         get() = lastColor
@@ -53,6 +54,16 @@ class MD3PlayerFragment : AbsPlayerFragment(R.layout.fragment_md3_player) {
 
     override fun onColorChanged(color: MediaNotificationProcessor) {
         controlsFragment.setColor(color)
+        surfaceAnimator?.cancel()
+        val root = binding.root
+        val surface = ATHUtil.resolveColor(requireContext(), com.google.android.material.R.attr.colorSurface)
+        val from = (root.background as? android.graphics.drawable.ColorDrawable)?.color ?: surface
+        val target = androidx.core.graphics.ColorUtils.blendARGB(surface, color.backgroundColor, 0.16f)
+        surfaceAnimator = android.animation.ValueAnimator.ofArgb(from, target).apply {
+            duration = 400
+            addUpdateListener { root.setBackgroundColor(it.animatedValue as Int) }
+            start()
+        }
         lastColor = color.backgroundColor
         libraryViewModel.updateColor(color.backgroundColor)
 
@@ -84,6 +95,8 @@ class MD3PlayerFragment : AbsPlayerFragment(R.layout.fragment_md3_player) {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        surfaceAnimator?.cancel()
+        surfaceAnimator = null
         _binding = null
     }
 

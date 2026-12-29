@@ -21,6 +21,17 @@ import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import code.name.monkey.retromusic.EXTRA_ALBUM_ID
+import code.name.monkey.retromusic.FOLDER_ALBUM
+import code.name.monkey.retromusic.model.Album
+import code.name.monkey.retromusic.model.Song
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
+import android.widget.Toast
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.adapter.album.AlbumAdapter
 import code.name.monkey.retromusic.extensions.setUpMediaRouteButton
@@ -28,7 +39,6 @@ import code.name.monkey.retromusic.fragments.GridStyle
 import code.name.monkey.retromusic.fragments.ReloadType
 import code.name.monkey.retromusic.fragments.base.AbsRecyclerViewCustomGridSizeFragment
 import code.name.monkey.retromusic.helper.MusicPlayerRemote
-import code.name.monkey.retromusic.helper.SortOrder.AlbumSortOrder
 import code.name.monkey.retromusic.interfaces.IAlbumClickListener
 import code.name.monkey.retromusic.service.MusicService
 import code.name.monkey.retromusic.util.PreferenceUtil
@@ -37,14 +47,90 @@ import code.name.monkey.retromusic.util.RetroUtil
 class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridLayoutManager>(),
     IAlbumClickListener {
 
+    private var grouping: Job? = null
+    private val gridKey get() = "grid_${PreferenceUtil.albumsByFolder}"
+    private var drag: ItemTouchHelper? = null
+    private var arranging = false
+    private var moved = false
+
+    private fun arrange(enabled: Boolean) {
+        adapter?.actionMode?.finish()
+        arranging = enabled
+        adapter?.arranging = enabled
+        if (enabled) {
+            grouping?.cancel()
+            Toast.makeText(requireContext(), R.string.arrange_hint, Toast.LENGTH_LONG).show()
+        } else {
+            persistMoves()
+            reloadAlbums()
+        }
+        requireActivity().invalidateOptionsMenu()
+    }
+
+    private fun persistMoves() {
+        if (!moved) return
+        adapter?.let { AlbumOrder.savePositions(it.dataSet, PreferenceUtil.albumsByFolder) }
+        moved = false
+    }
+
+    private val dragCallback = object : ItemTouchHelper.SimpleCallback(
+        ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT, 0
+    ) {
+        override fun isLongPressDragEnabled() = arranging
+        override fun onSwiped(holder: RecyclerView.ViewHolder, direction: Int) = Unit
+
+        override fun onMove(list: RecyclerView, source: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean {
+            val current = adapter ?: return false
+            val from = source.bindingAdapterPosition
+            val to = target.bindingAdapterPosition
+            if (!arranging || from !in current.dataSet.indices || to !in current.dataSet.indices) return false
+            current.dataSet = current.dataSet.toMutableList().apply { add(to, removeAt(from)) }
+            current.notifyItemMoved(from, to)
+            moved = true
+            return true
+        }
+
+        override fun clearView(list: RecyclerView, holder: RecyclerView.ViewHolder) {
+            super.clearView(list, holder)
+            persistMoves()
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        drag = ItemTouchHelper(dragCallback).also { it.attachToRecyclerView(recyclerView) }
         libraryViewModel.getAlbums().observe(viewLifecycleOwner) {
-            if (it.isNotEmpty())
-                adapter?.swapDataSet(it)
-            else
-                adapter?.swapDataSet(listOf())
+            if (!PreferenceUtil.albumsByFolder) displayAlbums(it)
         }
+        libraryViewModel.getSongs().observe(viewLifecycleOwner) {
+            if (PreferenceUtil.albumsByFolder) showFolders(it)
+        }
+    }
+
+    private fun showFolders(songs: List<Song>) = displayAlbums(emptyList(), songs)
+
+    private fun displayAlbums(tagged: List<Album>, songs: List<Song>? = null) {
+        if (arranging) return
+        grouping?.cancel()
+        val order = AlbumOrder.read(gridKey)
+        grouping = viewLifecycleOwner.lifecycleScope.launch {
+            val sorted = withContext(Dispatchers.Default) {
+                val albums = songs?.groupBy { it.data.substringBeforeLast('/', "") }
+                    ?.filterKeys { it.isNotEmpty() }
+                    ?.map { (path, tracks) -> Album(-2L - tracks.minOf { it.id }, tracks, path) }
+                    ?: tagged
+                order.albums(albums, songs != null)
+            }
+            adapter?.swapDataSet(sorted)
+        }
+    }
+
+    override fun onDestroyView() {
+        persistMoves()
+        drag?.attachToRecyclerView(null)
+        drag = null
+        arranging = false
+        super.onDestroyView()
     }
 
     override val titleRes: Int
@@ -57,7 +143,7 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
         get() = true
 
     override fun onShuffleClicked() {
-        libraryViewModel.getAlbums().value?.let {
+        adapter?.dataSet?.takeIf { it.isNotEmpty() }?.let {
             MusicPlayerRemote.setShuffleMode(MusicService.SHUFFLE_MODE_NONE)
             MusicPlayerRemote.openQueue(
                 queue = it.shuffled().flatMap { album -> album.songs },
@@ -111,7 +197,8 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
     }
 
     override fun setSortOrder(sortOrder: String) {
-        libraryViewModel.forceReload(ReloadType.Albums)
+        if (PreferenceUtil.albumsByFolder) showFolders(libraryViewModel.getSongs().value.orEmpty())
+        else libraryViewModel.forceReload(ReloadType.Albums)
     }
 
     override fun loadLayoutRes(): Int {
@@ -131,6 +218,15 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
     }
 
     override fun onAlbumClick(albumId: Long, view: View) {
+        if (PreferenceUtil.albumsByFolder) {
+            val path = adapter?.dataSet?.firstOrNull { it.id == albumId }?.folderPath ?: return
+            findNavController().navigate(
+                R.id.detailListFragment,
+                bundleOf("type" to FOLDER_ALBUM, "folderPath" to path, "coverKey" to albumId.toString()),
+                null, FragmentNavigatorExtras(view to albumId.toString())
+            )
+            return
+        }
         findNavController().navigate(
             R.id.albumDetailsFragment,
             bundleOf(EXTRA_ALBUM_ID to albumId),
@@ -144,6 +240,20 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
 
     override fun onCreateMenu(menu: Menu, inflater: MenuInflater) {
         super.onCreateMenu(menu, inflater)
+        menu.add(Menu.NONE, R.id.arrange_albums, Menu.NONE,
+            if (arranging) R.string.done else R.string.arrange_albums
+        ).setShowAsAction(if (arranging) MenuItem.SHOW_AS_ACTION_ALWAYS else MenuItem.SHOW_AS_ACTION_NEVER)
+        if (arranging) {
+            for (i in 0 until menu.size()) {
+                val item = menu.getItem(i)
+                item.isVisible = item.itemId == R.id.arrange_albums
+            }
+            return
+        }
+        menu.add(Menu.NONE, R.id.group_by_folder, Menu.NONE, R.string.group_by_folder).apply {
+            isCheckable = true
+            isChecked = PreferenceUtil.albumsByFolder
+        }
         val gridSizeItem: MenuItem = menu.findItem(R.id.action_grid_size)
         if (RetroUtil.isLandscape) {
             gridSizeItem.setTitle(R.string.action_grid_size_land)
@@ -151,60 +261,9 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
         setUpGridSizeMenu(gridSizeItem.subMenu!!)
         val layoutItem = menu.findItem(R.id.action_layout_type)
         setupLayoutMenu(layoutItem.subMenu!!)
-        setUpSortOrderMenu(menu.findItem(R.id.action_sort_order).subMenu!!)
+        AlbumOrder.read(gridKey).populate(menu.findItem(R.id.action_sort_order).subMenu!!, folders = PreferenceUtil.albumsByFolder)
         //Setting up cast button
         requireContext().setUpMediaRouteButton(menu)
-    }
-
-    private fun setUpSortOrderMenu(
-        sortOrderMenu: SubMenu
-    ) {
-        val currentSortOrder: String? = getSortOrder()
-        sortOrderMenu.clear()
-        sortOrderMenu.add(
-            0,
-            R.id.action_album_sort_order_asc,
-            0,
-            R.string.sort_order_a_z
-        ).isChecked =
-            currentSortOrder.equals(AlbumSortOrder.ALBUM_A_Z)
-        sortOrderMenu.add(
-            0,
-            R.id.action_album_sort_order_desc,
-            1,
-            R.string.sort_order_z_a
-        ).isChecked =
-            currentSortOrder.equals(AlbumSortOrder.ALBUM_Z_A)
-        sortOrderMenu.add(
-            0,
-            R.id.action_album_sort_order_artist,
-            2,
-            R.string.sort_order_album_artist
-        ).isChecked =
-            currentSortOrder.equals(AlbumSortOrder.ALBUM_ARTIST)
-        sortOrderMenu.add(
-            0,
-            R.id.action_album_sort_order_year,
-            3,
-            R.string.sort_order_year
-        ).isChecked =
-            currentSortOrder.equals(AlbumSortOrder.ALBUM_YEAR)
-        sortOrderMenu.add(
-            0,
-            R.id.action_album_sort_order_dateadded,
-            4,
-            R.string.sort_order_date
-        ).isChecked =
-            currentSortOrder.equals(AlbumSortOrder.ALBUM_DATE_ADDED)
-        sortOrderMenu.add(
-            0,
-            R.id.action_album_sort_order_num_songs,
-            5,
-            R.string.sort_order_num_songs
-        ).isChecked =
-            currentSortOrder.equals(AlbumSortOrder.ALBUM_NUMBER_OF_SONGS)
-
-        sortOrderMenu.setGroupCheckable(0, true, true)
     }
 
     private fun setupLayoutMenu(
@@ -259,36 +318,32 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
     }
 
     override fun onMenuItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.arrange_albums) {
+            arrange(!arranging)
+            return true
+        }
+        AlbumOrder.selected(item)?.let { order ->
+            AlbumOrder.save(gridKey, order)
+            item.isChecked = true
+            reloadAlbums()
+            return true
+        }
+        if (item.itemId == R.id.group_by_folder) {
+            adapter?.actionMode?.finish()
+            grouping?.cancel()
+            PreferenceUtil.albumsByFolder = !PreferenceUtil.albumsByFolder
+            adapter?.swapDataSet(emptyList())
+            requireActivity().invalidateOptionsMenu()
+            reloadAlbums()
+            return true
+        }
         if (handleGridSizeMenuItem(item)) {
             return true
         }
         if (handleLayoutResType(item)) {
             return true
         }
-        if (handleSortOrderMenuItem(item)) {
-            return true
-        }
         return super.onMenuItemSelected(item)
-    }
-
-    private fun handleSortOrderMenuItem(
-        item: MenuItem
-    ): Boolean {
-        val sortOrder: String = when (item.itemId) {
-            R.id.action_album_sort_order_asc -> AlbumSortOrder.ALBUM_A_Z
-            R.id.action_album_sort_order_desc -> AlbumSortOrder.ALBUM_Z_A
-            R.id.action_album_sort_order_artist -> AlbumSortOrder.ALBUM_ARTIST
-            R.id.action_album_sort_order_year -> AlbumSortOrder.ALBUM_YEAR
-            R.id.action_album_sort_order_dateadded -> AlbumSortOrder.ALBUM_DATE_ADDED
-            R.id.action_album_sort_order_num_songs -> AlbumSortOrder.ALBUM_NUMBER_OF_SONGS
-            else -> PreferenceUtil.albumSortOrder
-        }
-        if (sortOrder != PreferenceUtil.albumSortOrder) {
-            item.isChecked = true
-            setAndSaveSortOrder(sortOrder)
-            return true
-        }
-        return false
     }
 
     private fun handleLayoutResType(
@@ -335,10 +390,19 @@ class AlbumsFragment : AbsRecyclerViewCustomGridSizeFragment<AlbumAdapter, GridL
 
     override fun onResume() {
         super.onResume()
-        libraryViewModel.forceReload(ReloadType.Albums)
+        reloadAlbums()
+    }
+
+    override fun onMediaStoreChanged() {
+        reloadAlbums()
+    }
+
+    private fun reloadAlbums() {
+        libraryViewModel.forceReload(if (PreferenceUtil.albumsByFolder) ReloadType.Songs else ReloadType.Albums)
     }
 
     override fun onPause() {
+        persistMoves()
         super.onPause()
         adapter?.actionMode?.finish()
     }

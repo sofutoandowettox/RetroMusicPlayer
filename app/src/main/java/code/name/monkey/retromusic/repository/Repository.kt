@@ -313,9 +313,7 @@ class RealRepository(
         roomRepository.favoritePlaylistLiveData(context.getString(R.string.favorites))
 
     override suspend fun suggestions(): List<Song> {
-        return NotPlayedPlaylist().songs().shuffled().takeIf {
-            it.size > 9
-        } ?: emptyList()
+        return NotPlayedPlaylist().songs().ifEmpty { allSongs() }.shuffled().take(8)
     }
 
     override suspend fun genresHome(): Home {

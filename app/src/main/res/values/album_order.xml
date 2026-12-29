@@ -1,0 +1,16 @@
+<resources>
+    <string name="arrange_albums">Arrange albums</string>
+    <string name="arrange_hint">Hold and drag an album to move it</string>
+    <string name="manual_order">Manual order</string>
+    <string name="title_up">Title · A–Z</string>
+    <string name="title_down">Title · Z–A</string>
+    <string name="added_new">Added · newest first</string>
+    <string name="added_old">Added · oldest first</string>
+    <string name="modified_new">Modified · newest first</string>
+    <string name="modified_old">Modified · oldest first</string>
+    <string name="count_high">Most tracks</string>
+    <string name="count_low">Fewest tracks</string>
+    <string name="length_high">Longest first</string>
+    <string name="length_low">Shortest first</string>
+    <string name="library_order">Library order</string>
+</resources>

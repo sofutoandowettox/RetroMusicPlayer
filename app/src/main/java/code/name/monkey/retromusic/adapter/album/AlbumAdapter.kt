@@ -20,11 +20,13 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
+import androidx.recyclerview.widget.RecyclerView
 import androidx.fragment.app.FragmentActivity
 import code.name.monkey.retromusic.R
 import code.name.monkey.retromusic.adapter.base.AbsMultiSelectAdapter
 import code.name.monkey.retromusic.adapter.base.MediaEntryViewHolder
 import code.name.monkey.retromusic.glide.RetroGlideExtension
+import code.name.monkey.retromusic.glide.AlbumArtwork
 import code.name.monkey.retromusic.glide.RetroGlideExtension.albumCoverOptions
 import code.name.monkey.retromusic.glide.RetroGlideExtension.asBitmapPalette
 import code.name.monkey.retromusic.glide.RetroMusicColoredTarget
@@ -49,6 +51,8 @@ open class AlbumAdapter(
     R.menu.menu_media_selection
 ), PopupTextProvider {
 
+    var arranging = false
+
     init {
         this.setHasStableIds(true)
     }
@@ -72,6 +76,11 @@ open class AlbumAdapter(
     }
 
     protected open fun getAlbumText(album: Album): String? {
+        album.folderPath?.let { path ->
+            val count = MusicUtil.getSongCountString(activity, album.songCount)
+            val parent = path.substringBeforeLast('/').substringAfterLast('/')
+            return if (parent == "Music") count else "$count · $parent"
+        }
         return album.albumArtist.let {
             if (it.isNullOrEmpty()) {
                 album.artistName
@@ -116,7 +125,7 @@ open class AlbumAdapter(
             .asBitmapPalette()
             .albumCoverOptions(song)
             //.checkIgnoreMediaStore()
-            .load(RetroGlideExtension.getSongModel(song))
+            .load(album.folderPath?.let { AlbumArtwork.get(it) } ?: RetroGlideExtension.getSongModel(song))
             .into(object : RetroMusicColoredTarget(holder.image!!) {
                 override fun onColorReady(colors: MediaNotificationProcessor) {
                     setColors(colors, holder)
@@ -160,6 +169,7 @@ open class AlbumAdapter(
     }
 
     private fun getSectionName(position: Int): String {
+        if (dataSet[position].folderPath != null) return MusicUtil.getSectionName(dataSet[position].title)
         var sectionName: String? = null
         when (PreferenceUtil.albumSortOrder) {
             SortOrder.AlbumSortOrder.ALBUM_A_Z, SortOrder.AlbumSortOrder.ALBUM_Z_A -> sectionName =
@@ -180,6 +190,7 @@ open class AlbumAdapter(
         }
 
         override fun onClick(v: View?) {
+            if (arranging || bindingAdapterPosition == RecyclerView.NO_POSITION) return
             super.onClick(v)
             if (isInQuickSelectMode) {
                 toggleChecked(layoutPosition)
@@ -191,6 +202,7 @@ open class AlbumAdapter(
         }
 
         override fun onLongClick(v: View?): Boolean {
+            if (arranging || bindingAdapterPosition == RecyclerView.NO_POSITION) return false
             return toggleChecked(layoutPosition)
         }
     }

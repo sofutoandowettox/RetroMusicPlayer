@@ -28,7 +28,8 @@ import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import code.name.monkey.appthemehelper.common.ATHToolbarActivity
-import code.name.monkey.appthemehelper.util.ColorUtil
+import code.name.monkey.retromusic.databinding.HomePickBinding
+import code.name.monkey.retromusic.databinding.ItemSuggestionsBinding
 import code.name.monkey.appthemehelper.util.ToolbarContentTintHelper
 import code.name.monkey.retromusic.*
 import code.name.monkey.retromusic.adapter.HomeAdapter
@@ -50,6 +51,7 @@ import code.name.monkey.retromusic.model.Song
 import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.PreferenceUtil.userName
 import com.bumptech.glide.Glide
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.transition.MaterialFadeThrough
 import com.google.android.material.transition.MaterialSharedAxis
 
@@ -81,8 +83,24 @@ class HomeFragment :
             layoutManager = LinearLayoutManager(mainActivity)
             adapter = homeAdapter
         }
+        libraryViewModel.getSongs().observe(viewLifecycleOwner) { songs ->
+            homeBinding.imageLayout.bindLibrary(songs)
+        }
         libraryViewModel.getSuggestions().observe(viewLifecycleOwner) {
-            loadSuggestions(it)
+            bindRail(binding.suggestions, if (PreferenceUtil.homeSuggestions) it else emptyList())
+        }
+        libraryViewModel.paletteColor.observe(viewLifecycleOwner) { color ->
+            val base = MaterialColors.getColor(
+                view, com.google.android.material.R.attr.colorSecondaryContainer
+            )
+            binding.history.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                androidx.core.graphics.ColorUtils.blendARGB(base, color, 0.18f)
+            )
+        }
+        binding.recent.heading.setText(R.string.home_recent)
+        binding.recent.refreshButton.isVisible = false
+        libraryViewModel.recentPlays().observe(viewLifecycleOwner) {
+            bindRail(binding.recent, it.take(8), compact = true)
         }
         libraryViewModel.getHome().observe(viewLifecycleOwner) {
             homeAdapter.swapData(it)
@@ -155,9 +173,8 @@ class HomeFragment :
         }
         // Reload suggestions
         binding.suggestions.refreshButton.setOnClickListener {
-            libraryViewModel.forceReload(
-                ReloadType.Suggestions
-            )
+            it.animate().rotationBy(360f).setDuration(420).start()
+            libraryViewModel.forceReload(ReloadType.Suggestions)
         }
     }
 
@@ -224,48 +241,39 @@ class HomeFragment :
         reenterTransition = MaterialSharedAxis(MaterialSharedAxis.Y, false)
     }
 
-    private fun loadSuggestions(songs: List<Song>) {
-        if (!PreferenceUtil.homeSuggestions || songs.isEmpty()) {
-            binding.suggestions.root.isVisible = false
-            return
-        }
-        val images = listOf(
-            binding.suggestions.image1,
-            binding.suggestions.image2,
-            binding.suggestions.image3,
-            binding.suggestions.image4,
-            binding.suggestions.image5,
-            binding.suggestions.image6,
-            binding.suggestions.image7,
-            binding.suggestions.image8
-        )
-        val color = accentColor()
-        binding.suggestions.message.apply {
-            setTextColor(color)
-            setOnClickListener {
-                it.isClickable = false
-                it.postDelayed({ it.isClickable = true }, 500)
-                MusicPlayerRemote.playNext(songs.subList(0, 8))
-                if (!MusicPlayerRemote.isPlaying) {
-                    MusicPlayerRemote.playNextSong()
-                }
+    private fun bindRail(row: ItemSuggestionsBinding, songs: List<Song>, compact: Boolean = false) {
+        row.root.isVisible = songs.isNotEmpty()
+        if (row.picks.tag == songs) return
+        row.picks.tag = songs
+        row.picks.removeAllViews()
+        val density = resources.displayMetrics.density
+        songs.forEachIndexed { index, song ->
+            val card = HomePickBinding.inflate(layoutInflater, row.picks, false)
+            if (compact) {
+                card.root.layoutParams.width = (182 * density).toInt()
+                card.sleeve.layoutParams.height = (114 * density).toInt()
+                card.root.setCardBackgroundColor(MaterialColors.getColor(
+                    row.root, com.google.android.material.R.attr.colorSurfaceContainerHigh
+                ))
+                val ink = MaterialColors.getColor(
+                    row.root, com.google.android.material.R.attr.colorOnSurface
+                )
+                card.title.setTextColor(ink)
+                card.artist.setTextColor(ink)
             }
-        }
-        binding.suggestions.card6.setCardBackgroundColor(ColorUtil.withAlpha(color, 0.12f))
-        images.forEachIndexed { index, imageView ->
-            imageView.setOnClickListener {
-                it.isClickable = false
-                it.postDelayed({ it.isClickable = true }, 500)
-                MusicPlayerRemote.playNext(songs[index])
-                if (!MusicPlayerRemote.isPlaying) {
-                    MusicPlayerRemote.playNextSong()
-                }
+            card.title.text = song.title
+            card.artist.text = song.artistName
+            card.root.contentDescription = "${getString(R.string.action_play)} · ${song.title} · ${song.artistName}"
+            card.root.setOnClickListener {
+                MusicPlayerRemote.openQueue(songs, index, true)
             }
-            Glide.with(this)
-                .load(RetroGlideExtension.getSongModel(songs[index]))
-                .songCoverOptions(songs[index])
-                .into(imageView)
+            Glide.with(card.art)
+                .load(RetroGlideExtension.getSongModel(song))
+                .songCoverOptions(song)
+                .into(card.art)
+            row.picks.addView(card.root)
         }
+        row.rail.doOnLayout { row.rail.scrollTo(if (it.layoutDirection == View.LAYOUT_DIRECTION_RTL) row.picks.width else 0, 0) }
     }
 
     companion object {

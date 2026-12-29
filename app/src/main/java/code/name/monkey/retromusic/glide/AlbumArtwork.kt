@@ -11,16 +11,20 @@ internal object AlbumArtwork {
     private val context get() = App.getContext()
     private val preferences by lazy { context.getSharedPreferences("album_artwork", 0) }
 
-    fun get(albumId: Long): File? =
-        preferences.getString(albumId.toString(), null)?.let { File(context.filesDir, it) }
+    fun get(albumId: Long) = get(albumId.toString())
+
+    fun get(key: String): File? =
+        preferences.getString(key, null)?.let { File(context.filesDir, it) }
+
+    fun replace(albumId: Long, uri: Uri?) = replace(albumId.toString(), uri)
 
     // Only called on IO. Publish a new filename after encoding so Glide never caches
     // a partial image or reuses the previous cover under the same model key.
     @Synchronized
-    fun replace(albumId: Long, uri: Uri?) {
-        val old = get(albumId)
+    fun replace(key: String, uri: Uri?) {
+        val old = get(key)
         val file = uri?.let { save(it) }
-        check(preferences.edit().putString(albumId.toString(), file?.name).commit())
+        check(preferences.edit().putString(key, file?.name).commit())
         old?.delete()
     }
 

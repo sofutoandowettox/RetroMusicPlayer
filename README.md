@@ -3,9 +3,9 @@
   <h1>Retro Music Expressive</h1>
   <p>A music player for your own library, with expressive design and room to make the sound your own.</p>
   <p>
-    <a href="https://github.com/sofutoandowettox/RetroMusicPlayer/releases/download/v7.0.7-expressive/RetroMusic-Expressive-7.0.7-debug.apk"><strong>Download APK 7.0.7</strong></a>
+    <a href="https://github.com/sofutoandowettox/RetroMusicPlayer/releases/download/v7.1.3-expressive/RetroMusic-Expressive-7.1.3-debug.apk"><strong>Download APK 7.1.3</strong></a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.0.7-expressive">Release notes</a>
+    <a href="https://github.com/sofutoandowettox/RetroMusicPlayer/releases/tag/v7.1.3-expressive">Release notes</a>
     &nbsp; · &nbsp;
     <a href="https://github.com/RetroMusicPlayer/RetroMusicPlayer">Original project</a>
   </p>
@@ -30,11 +30,13 @@ Retro Music Expressive is a community fork of [Retro Music Player](https://githu
 - **Expressive design** — refreshed library, settings, dialogs, and 18 player styles, with portrait and landscape layouts.
 - **Playback effects** — Slowed, Speed Up, and stereo reverb presets, plus controls for speed, pitch, and room size.
 - **Your collection** — browse local tracks, albums, artists, and playlists with updated artwork and controls.
-- **Version 7.0.7** — fixes a crash that could occur when leaving a playlist before it finished loading.
+- **Folder albums** — browse music grouped by its device folder, with automatic updates after Android indexes new files. Switch back to tag-based albums in the menu.
+- **Make it personal** — choose folder artwork, rearrange albums and drag tracks into your preferred order. New tracks appear at the top in manual order.
+- **Discover more** — browse suggestions and recent plays on the refreshed home screen, with cover-inspired colors and animated transitions.
 
 ## Install
 
-1. Download the [7.0.7 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/download/v7.0.7-expressive/RetroMusic-Expressive-7.0.7-debug.apk) on your Android device.
+1. Download the [7.1.3 APK](https://github.com/sofutoandowettox/RetroMusicPlayer/releases/download/v7.1.3-expressive/RetroMusic-Expressive-7.1.3-debug.apk) on your Android device.
 2. Open it and allow installation from your browser or file manager if Android asks.
 3. Grant access to your audio files when prompted.
 

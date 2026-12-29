@@ -1,0 +1,7 @@
+<resources>
+    <string name="home_for_you">Что послушать</string>
+    <string name="home_refresh">Обновить подборку</string>
+    <string name="home_recent">Недавно слушали</string>
+    <string name="group_by_folder">По папкам</string>
+    <string name="folder_modified">По дате изменения</string>
+</resources>

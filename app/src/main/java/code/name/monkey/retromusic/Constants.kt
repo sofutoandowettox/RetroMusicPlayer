@@ -51,7 +51,8 @@ object Constants {
         MediaStore.Audio.AudioColumns.ARTIST_ID, // 9
         MediaStore.Audio.AudioColumns.ARTIST, // 10
         MediaStore.Audio.AudioColumns.COMPOSER, // 11
-        ALBUM_ARTIST // 12
+        ALBUM_ARTIST, // 12
+        MediaStore.Audio.AudioColumns.DATE_ADDED // 13
     )
     const val NUMBER_OF_TOP_TRACKS = 99
 }
